@@ -50,9 +50,8 @@ const voices = [
 const options = [
   {
     name: "食事管理",
-    price: "7,000円／月",
-    note: "期間限定｜通常月額10,000円",
-    text: "食事や生活習慣も整えたい方向け。期間限定で月額7,000円に変更しています。",
+    price: "10,000円／月",
+    text: "食事や生活習慣も整えたい方向け。",
     color: "#b08d46",
   },
   {
@@ -205,7 +204,6 @@ export function PricePageContent({ isTest = false }: { isTest?: boolean }) {
                   <h3 className="text-xl font-black">{option.name}</h3>
                   <p className="mt-4 text-2xl font-black" style={{ color: option.color }}>{option.price}</p>
                   {option.subPrice && <p className="mt-2 text-xl font-black" style={{ color: option.color }}>{option.subPrice}</p>}
-                  {option.note && <p className="mt-2 text-xs font-bold text-[#7d867f]">{option.note}</p>}
                   <p className="mt-4 text-sm font-bold leading-relaxed text-[#7d867f]">{option.text}</p>
                 </article>
               ))}
