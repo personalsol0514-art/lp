@@ -1,3 +1,4 @@
+import { blogNextStep } from "../../../lib/blog-categories";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -148,12 +149,6 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     ],
   };
 
-  const breadcrumbItems = [
-    { href: "/", label: "ホーム" },
-    { href: "/blog", label: "ブログ" },
-    { href: `/blog/${post.slug}`, label: post.title },
-  ];
-
   const localBusinessJsonLd = {
     "@context": "https://schema.org",
     "@type": "ExerciseGym",
@@ -168,8 +163,10 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     },
   };
 
+  const nextStep = blogNextStep(post);
   const relatedPosts = blogPosts
     .filter((item) => item.slug !== post.slug)
+    .sort((a, b) => Number(b.category === post.category) - Number(a.category === post.category))
     .slice(0, 2);
   const tableOfContents = post.sections.map((section, index) => ({
     id: `section-${index + 1}`,
@@ -177,7 +174,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   }));
 
   return (
-    <main className="bg-white text-[#3d5547]">
+    <main className="bg-white text-[#3A342F]">
+      <link rel="stylesheet" href="/blog-editorial.css" />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
@@ -190,59 +188,18 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       <Header position="sticky" />
 
       <article>
-        <section className="px-5 py-10 sm:px-8 sm:py-16">
-          <div className="mx-auto max-w-4xl">
-            <a
-              href="/blog"
-              className="inline-flex text-sm font-black text-[#779d82] transition hover:text-[#5f826a]"
-            >
-              ← ブログ一覧へ
-            </a>
-            <nav aria-label="パンくず" className="mt-5 text-xs font-bold text-[#7d867f]">
-              <ol className="flex flex-wrap gap-x-2 gap-y-1">
-                {breadcrumbItems.map((item, index) => (
-                  <li key={item.href} className="flex items-center gap-2">
-                    {index > 0 ? <span aria-hidden>/</span> : null}
-                    {index === breadcrumbItems.length - 1 ? (
-                      <span>{item.label}</span>
-                    ) : (
-                      <a href={item.href} className="transition hover:text-[#5f826a]">
-                        {item.label}
-                      </a>
-                    )}
-                  </li>
-                ))}
-              </ol>
-            </nav>
-            <div className="mt-6 flex flex-wrap items-center gap-3 text-xs font-black text-[#779d82]">
-              <time dateTime={post.publishedAt}>{post.date}</time>
-              <span className="rounded-full bg-[#f0f3ed] px-3 py-1">
-                {post.category}
-              </span>
+        <div className="mx-auto max-w-6xl px-5 pt-6 sm:px-8">
+          <a href="/blog" className="text-sm font-bold text-[#536843]">← ブログ一覧へ</a>
+          <div className="nf-cover">
+            <div className="nf-cover-copy">
+              <div className="nf-kicker">{post.category}<time dateTime={post.publishedAt}>{post.date}</time></div>
+              <h1>{post.title}</h1>
+              <p>{post.excerpt}</p>
             </div>
-            <h1 className="mt-5 text-[2rem] font-black leading-tight sm:text-[3rem]">
-              {post.title}
-            </h1>
-            <p className="mt-5 text-base font-medium leading-[1.9] text-[#5f6862]">
-              {post.excerpt}
-            </p>
-          </div>
-        </section>
-
-        <div className="px-5 sm:px-8">
-          <div className="relative mx-auto aspect-[16/9] max-w-4xl overflow-hidden bg-[#f0f3ed]">
-            <Image
-              src={post.image}
-              alt={post.title}
-              fill
-              priority
-              className="object-cover"
-              sizes="(max-width: 1024px) 100vw, 960px"
-            />
+            <Image className="nf-cover-image" src={post.image} width={960} height={640} alt="" priority />
           </div>
         </div>
-
-        <section className="px-5 py-12 sm:px-8 sm:py-16">
+        <section className="px-5 pb-12 sm:px-8 sm:pb-16">
           <div className="mx-auto max-w-3xl">
             <nav
               aria-label="目次"
@@ -266,12 +223,18 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               </ol>
             </nav>
 
-            <div className="space-y-12 py-4 sm:py-6">
+            <div className="nf-prose space-y-12 py-4 sm:py-6">
               {post.sections.map((section, index) => (
                 <section key={section.heading} id={`section-${index + 1}`} className="scroll-mt-24">
                   <h2 className="border-l-4 border-[#5f826a] pl-4 text-[1.45rem] font-black leading-tight text-[#3d5547] sm:text-[1.8rem]">
                     {section.heading}
                   </h2>
+                  {section.figure && (
+                    <figure>
+                      <img src={section.figure.src} alt="" loading="lazy" />
+                      <figcaption>{section.figure.caption}</figcaption>
+                    </figure>
+                  )}
                   <div className="mt-5 space-y-4">
                     {section.body.map((paragraph) => (
                       <p
@@ -286,8 +249,15 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               ))}
             </div>
 
-            <section className="mt-14 border-t border-[#e1e6de] pt-8">
-              <p className="text-xs font-black uppercase tracking-[0.2em] text-[#5f826a]">
+            <aside className="nf-next">
+              <h2 className="text-xl font-black">{nextStep.title}</h2>
+              <p className="my-3">{nextStep.text}</p>
+              <a href={nextStep.href} data-event-label="blog_article_body_reserve" className="inline-block rounded-full bg-[#495C39] px-5 py-3 font-bold text-white">{nextStep.label} →</a>
+              {post.category === "悩み改善" && <a href="/blog#visit" className="ml-4 inline-block py-3 underline">店舗で相談できることを見る</a>}
+              {nextStep.href === "/reserve" && <a href="/price" className="ml-4 inline-block py-3 underline">入会後の料金を見る</a>}
+            </aside>
+            <section className="mt-14 border-t border-[#EADCCF] pt-8">
+              <p className="text-xs font-black uppercase tracking-[0.2em] text-[#E86F23]">
                 Author
               </p>
               <h2 className="mt-3 text-xl font-black text-[#3d5547]">
@@ -312,29 +282,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               </dl>
             </section>
 
-            <aside className="mt-10">
-              <p className="text-xs font-black uppercase tracking-[0.2em] text-[#5f826a]">
-                Related
-              </p>
-              <div className="mt-4 flex flex-wrap gap-3">
-                {post.relatedLinks.map((link) => (
-                  <a
-                    key={link.href}
-                    href={link.href}
-                    className="rounded-full border border-[#e1e6de] bg-white px-4 py-2 text-sm font-black text-[#3d5547] transition hover:border-[#5f826a] hover:text-[#5f826a]"
-                  >
-                    {link.label}
-                  </a>
-                ))}
-              </div>
-              <a
-                href="/reserve"
-                data-event-label="blog_article_body_reserve"
-                className="mt-7 inline-flex min-h-13 items-center justify-center rounded-full bg-[#5f826a] px-7 text-sm font-black text-white shadow-[0_12px_26px_rgba(61,85,71,0.22)]"
-              >
-                体験予約する
-              </a>
-            </aside>
+
           </div>
         </section>
       </article>

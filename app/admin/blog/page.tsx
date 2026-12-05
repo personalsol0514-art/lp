@@ -1,5 +1,6 @@
 "use client";
 
+import { blogCategories } from "../../../lib/blog-categories";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 type AdminPost = {
@@ -32,7 +33,7 @@ const emptyPost: AdminPost = {
   slug: "",
   title: "",
   excerpt: "",
-  category: "お知らせ",
+  category: "悩み改善",
   image: "/gallery-studio-interior.png",
   content: "",
   status: "draft",
@@ -444,12 +445,14 @@ export default function AdminBlogPage() {
                   />
                 </label>
                 <label className="block text-sm font-black text-[#6D6258]">
-                  カテゴリ
-                  <input
+                  記事の分類
+                  <select
                     value={form.category}
                     onChange={(event) => setForm({ ...form, category: event.target.value })}
                     className="mt-2 w-full rounded-2xl border border-[#EADCCF] px-4 py-3 outline-none focus:border-[#E86F23]"
-                  />
+                  >
+                    {blogCategories.map((category) => <option key={category}>{category}</option>)}
+                  </select>
                 </label>
                 <label className="block text-sm font-black text-[#6D6258]">
                   公開日

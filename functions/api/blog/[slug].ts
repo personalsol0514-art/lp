@@ -1,3 +1,4 @@
+import { blogCategory } from "../../../lib/blog-categories";
 import {
   ensureBlogSchema,
   getDb,
@@ -18,12 +19,12 @@ function getSlug(params: Record<string, string | string[]>) {
   return normalizeSlug(Array.isArray(value) ? value[0] || "" : value || "");
 }
 
-async function readPayload(request: Request) {
+async function readPayload(request: Request, slug: string) {
   const body = (await request.json()) as Record<string, string>;
   return {
     title: String(body.title || "").trim(),
     excerpt: String(body.excerpt || "").trim(),
-    category: String(body.category || "お知らせ").trim(),
+    category: blogCategory(String(body.category || "").trim(), slug),
     image: String(body.image || "/gallery-studio-interior.png").trim(),
     content: String(body.content || "").trim(),
     status: body.status === "published" ? "published" : "draft",
@@ -80,7 +81,7 @@ export const onRequestPut = async ({
     const db = getDb(env);
     await ensureBlogSchema(db);
     const slug = getSlug(params);
-    const payload = await readPayload(request);
+    const payload = await readPayload(request, slug);
 
     if (!slug || !payload.title || !payload.excerpt || !payload.content) {
       return json({ error: "タイトル、抜粋、本文は必須です。" }, { status: 400 });

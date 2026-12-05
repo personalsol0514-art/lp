@@ -1,3 +1,4 @@
+import { blogCategory, blogNextStep } from "../../lib/blog-categories";
 import {
   ensureBlogSchema,
   escapeHtml,
@@ -195,8 +196,9 @@ function renderJsonLd(post: RenderablePost) {
   return `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, "\\u003c")}</script>`;
 }
 
-function renderRelatedPosts(slug: string) {
-  const relatedPosts = blogPosts.filter((item) => item.slug !== slug).slice(0, 2);
+type RelatedPost = Pick<RenderablePost, "slug" | "image" | "category" | "title" | "excerpt" | "date">;
+
+function renderRelatedPosts(relatedPosts: RelatedPost[]) {
 
   if (relatedPosts.length === 0) {
     return "";
@@ -221,7 +223,8 @@ function renderRelatedPosts(slug: string) {
   </section>`;
 }
 
-function paragraphs(content: string) {
+function paragraphs(content: string, slug: string) {
+  const sections = blogPosts.find(post => post.slug === slug)?.sections;
   let headingIndex = 0;
 
   return getContentBlocks(content)
@@ -229,7 +232,12 @@ function paragraphs(content: string) {
       const headingMatch = block.match(HEADING_LINE);
       if (headingMatch?.[1] === "##") {
         headingIndex += 1;
-        return `<h2 id="section-${headingIndex}">${escapeHtml(headingMatch[2])}</h2>`;
+        const heading = headingMatch[2];
+        const figure = sections?.find(section => section.heading === heading)?.figure;
+        const illustration = figure && !content.includes(figure.src)
+          ? `<figure><img src="${escapeHtml(figure.src)}" alt="" loading="lazy"><figcaption>${escapeHtml(figure.caption)}</figcaption></figure>`
+          : "";
+        return `<h2 id="section-${headingIndex}">${escapeHtml(heading)}</h2>${illustration}`;
       }
       if (headingMatch?.[1] === "###") {
         return `<h3>${escapeHtml(headingMatch[2])}</h3>`;
@@ -237,7 +245,7 @@ function paragraphs(content: string) {
       const imageMatch = block.match(IMAGE_LINE);
       if (imageMatch) {
         const [, alt, src] = imageMatch;
-        return `<img class="inline-image" src="${escapeHtml(src)}" alt="${escapeHtml(alt)}" loading="lazy" onerror="this.remove()">`;
+        return `<figure><img src="${escapeHtml(src)}" alt="${escapeHtml(alt)}" loading="lazy" onerror="this.remove()"></figure>`;
       }
       if (/^[-*]\s+/m.test(block)) {
         const items = block
@@ -277,6 +285,20 @@ export const onRequestGet = async ({
     if (!post) {
       return new Response("Not found", { status: 404 });
     }
+    const nextStep = blogNextStep(post);
+    let candidates: RelatedPost[] = blogPosts;
+    if (env.BLOG_DB) {
+      const result = await env.BLOG_DB.prepare(
+        "SELECT slug, title, excerpt, category, image, published_at FROM blog_posts WHERE status = 'published' AND slug != ? ORDER BY published_at DESC"
+      ).bind(slug).all();
+      candidates = result.results.map((row: { slug: string; category: string; published_at: string }) => ({
+        ...row, date: row.published_at.slice(0, 10).replace(/-/g, "."), category: blogCategory(row.category, row.slug)
+      }));
+    }
+    const category = post.category;
+    const related = candidates.filter(item => item.slug !== slug)
+      .sort((a, b) => Number(b.category === category) - Number(a.category === category)).slice(0, 2);
+
 
     const url = absoluteUrl(`/blog/${post.slug}`);
     const image = absoluteUrl(post.image);
@@ -330,19 +352,27 @@ export const onRequestGet = async ({
     @media (min-width: 640px){.author div{grid-template-columns:5rem 1fr}.related-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
     
   .nfh{position:sticky;top:0}.nfh{z-index:60;position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:24px;height:56px;padding:0 18px;background:#fff;border-bottom:1px solid #e1e6de;font-family:"Noto Sans JP",sans-serif}.nfh-brand{display:inline-flex;flex-direction:column;line-height:1;color:#3d5547;text-decoration:none;white-space:nowrap}.nfh-sub{display:block;font-weight:500;color:#5f826a;font-size:10px;line-height:1.2;margin-bottom:3px;white-space:nowrap}.nfh-logo{font-family:Georgia,serif;font-size:17px;letter-spacing:.06em;line-height:1.15}.nfh-nav{display:none}.nfh-toggle{display:flex;flex-direction:column;align-items:center;gap:5px;border:0;background:transparent;color:#779d82;padding:5px;cursor:pointer}.nfh-toggle i{display:block;width:27px;height:1.5px;background:currentColor}.nfh-toggle small{font-size:7px;letter-spacing:3px;margin-top:2px}.nfh-panel{display:none}.nfh-panel.open{display:grid;position:absolute;top:56px;left:0;right:0;background:#fffffffa;padding:22px 25px 26px;gap:18px;box-shadow:0 20px 30px #405c4220}.nfh-panel a{font-size:14px;font-weight:500;color:#3d5547}.nfh-panel a.nfh-panel-cta{margin-top:6px;display:flex;justify-content:center;border-radius:999px;border:1px solid #5f826a;background:#8db399;color:#fff;font-weight:700;padding:14px}@media(min-width:1000px){ .nfh{height:72px;padding:0 4%} .nfh-logo{font-size:22px;letter-spacing:.08em} .nfh-nav{display:flex;align-items:center;gap:24px} .nfh-nav a{font-size:13px;font-weight:700;color:#3d5547;white-space:nowrap} .nfh-nav a:hover{color:#5f826a} .nfh-toggle,.nfh-panel,.nfh-panel.open{display:none}}/* Bilingual menu (EN -> JA on hover) */.nfx{display:inline-grid;text-align:center;text-decoration:none}.nfx>span{grid-area:1/1;transition:opacity .25s ease,transform .25s ease;white-space:nowrap}.nfx .en{font-family:Georgia,serif;letter-spacing:.16em;font-weight:400}.nfx .ja{opacity:0;transform:translateY(5px);font-weight:700;letter-spacing:.04em}.nfx:hover .en,.nfx:focus-visible .en{opacity:0;transform:translateY(-5px)}.nfx:hover .ja,.nfx:focus-visible .ja{opacity:1;transform:none}.nfx-panel{display:none}.nfx-panel.open{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:26px;position:fixed!important;inset:0!important;z-index:200;background:#5f826a!important;padding:80px 24px 40px!important;box-shadow:none!important}.nfx-panel .nfx{display:flex;flex-direction:column;align-items:center;gap:4px;color:#fff!important}.nfx-panel .nfx>span{grid-area:auto;opacity:1!important;transform:none!important}.nfx-panel .nfx .en{font-size:28px;letter-spacing:.14em}.nfx-panel .nfx .ja{font-size:11px;font-weight:500;opacity:.85!important}.nfx-panel .nfx-cta{margin-top:10px;display:flex;align-items:center;gap:10px;border-radius:999px;background:#fff;color:#3d5547!important;font-weight:700;font-size:15px;padding:15px 30px;text-decoration:none}.nfx-panel .nfx-cta small{background:#8db399;color:#fff;border-radius:99px;padding:4px 8px;font-size:11px}.nfx-close{display:none}.nfx-panel.open~.nfx-close,.nfx-close.show{display:flex;position:fixed;top:14px;right:16px;z-index:91;width:44px;height:44px;border:1px solid #ffffff80;border-radius:50%;background:transparent;color:#fff;font-size:22px;align-items:center;justify-content:center;cursor:pointer}.menu-toggle[aria-expanded=true],.nfh-toggle[aria-expanded=true]{position:fixed;top:12px;right:16px;z-index:201;color:#fff}.menu-toggle i,.nfh-toggle i{transition:transform .25s,opacity .25s}.menu-toggle[aria-expanded=true] i:nth-child(1),.nfh-toggle[aria-expanded=true] i:nth-child(1){transform:translateY(6.5px) rotate(45deg)}.menu-toggle[aria-expanded=true] i:nth-child(2),.nfh-toggle[aria-expanded=true] i:nth-child(2){opacity:0}.menu-toggle[aria-expanded=true] i:nth-child(3),.nfh-toggle[aria-expanded=true] i:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}.menu-toggle[aria-expanded=true] small,.nfh-toggle[aria-expanded=true] small{visibility:hidden}.nfh-nav{gap:30px!important}.nfh-nav .nfx{color:#3d5547;font-size:13px}.nfh-nav .nfx .en{font-size:13px}.nfh-nav .nfx .ja{font-size:12px}</style>
+  <link rel="stylesheet" href="/blog-editorial.css">
 </head>
 <body>
   <header class="nfh"><a class="nfh-brand" href="/" aria-label="NATURAL FITNESS トップへ"><span class="nfh-sub">岡崎市の完全個室パーソナルジム</span><span class="nfh-logo">NATURAL FITNESS</span></a><nav class="nfh-nav" aria-label="メインメニュー"><a class="nfx" href="/"><span class="en">TOP</span><span class="ja">トップ</span></a><a class="nfx" href="/#concept"><span class="en">ABOUT</span><span class="ja">私たちについて</span></a><a class="nfx" href="/price"><span class="en">PRICE</span><span class="ja">料金</span></a><a class="nfx" href="/blog"><span class="en">BLOG</span><span class="ja">ブログ</span></a><a class="nfx" href="/trainer"><span class="en">TRAINER</span><span class="ja">トレーナー</span></a><a class="nfx" href="/reserve"><span class="en">RESERVE</span><span class="ja">初回体験予約</span></a></nav><button type="button" class="nfh-toggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="nfh-panel" onclick="var p=document.getElementById('nfh-panel');var o=p.classList.toggle('open');this.setAttribute('aria-expanded',o)"><i></i><i></i><i></i><small>MENU</small></button><nav id="nfh-panel" class="nfh-panel nfx-panel" aria-label="スマホメニュー"><a class="nfx" href="/"><span class="en">TOP</span><span class="ja">トップ</span></a><a class="nfx" href="/#concept"><span class="en">ABOUT</span><span class="ja">私たちについて</span></a><a class="nfx" href="/price"><span class="en">PRICE</span><span class="ja">料金</span></a><a class="nfx" href="/blog"><span class="en">BLOG</span><span class="ja">ブログ</span></a><a class="nfx" href="/trainer"><span class="en">TRAINER</span><span class="ja">トレーナー</span></a><a class="nfx" href="/reserve"><span class="en">RESERVE</span><span class="ja">初回体験予約</span></a><a class="nfx-cta" href="/reserve"><small>体験0円</small>初回体験を予約する →</a></nav></header><script>(function(){function f(){var s=document.querySelector(".nfh-sub"),t=document.querySelector(".nfh-logo");if(!s||!t)return;s.style.fontSize="10px";var r=document.createRange();r.selectNodeContents(t);var w=r.getBoundingClientRect().width;r.selectNodeContents(s);var sw=r.getBoundingClientRect().width;if(w&&sw)s.style.fontSize=(10*w/sw)+"px";}f();addEventListener("resize",f);document.fonts&&document.fonts.ready.then(f);})();</script>
   <main>
-    <div class="article-head">
-      <a class="back" href="/blog">← ブログ一覧へ</a>
-      <div class="meta">${escapeHtml(post.date)}<span class="cat">${escapeHtml(post.category)}</span></div>
-      <h1>${escapeHtml(post.title)}</h1>
-      <p class="lead">${escapeHtml(post.excerpt)}</p>
+    <a class="back" href="/blog">← ブログ一覧へ</a>
+    <div class="nf-cover">
+      <div class="nf-cover-copy">
+        <div class="nf-kicker">${escapeHtml(post.category)}<time datetime="${escapeHtml(post.publishedAt)}">${escapeHtml(post.date)}</time></div>
+        <h1>${escapeHtml(post.title)}</h1>
+        <p>${escapeHtml(post.excerpt)}</p>
+      </div>
+      <img class="nf-cover-image" src="${escapeHtml(post.image)}" alt="" onerror="this.onerror=null;this.src='/gallery-studio-interior.png'">
     </div>
-    <img class="hero" src="${escapeHtml(post.image)}" alt="${escapeHtml(post.title)}" onerror="this.onerror=null;this.src='/gallery-studio-interior.png'">
     ${renderToc(getTocItems(post.content))}
-    <article class="content">${paragraphs(post.content)}</article>
+    <article class="content nf-prose">${paragraphs(post.content, post.slug)}</article>
+    <aside class="nf-next"><h2>${nextStep.title}</h2><p>${nextStep.text}</p>
+      <a class="blog-link" href="${nextStep.href}" data-event-label="dynamic_blog_body_reserve">${nextStep.label} →</a>
+      ${category === "悩み改善" ? '<p><a href="/blog#visit">店舗で相談できることを見る</a></p>' : ''}
+      ${nextStep.href === "/reserve" ? '<p><a href="/price">入会後の料金を見る</a></p>' : ''}
+    </aside>
     <section class="author">
       <small>Author</small>
       <h2>${escapeHtml(businessName)}</h2>
@@ -352,9 +382,9 @@ export const onRequestGet = async ({
         <div><dt>特徴</dt><dd>完全個室・マンツーマン指導・ダイエット/姿勢改善サポート</dd></div>
       </dl>
     </section>
-    <div class="cta"><a href="/reserve" data-event-label="dynamic_blog_body_reserve">体験予約する</a></div>
+
   </main>
-  ${renderRelatedPosts(post.slug)}
+  ${renderRelatedPosts(related)}
   <footer>
     <div class="footer-inner">
       <div>

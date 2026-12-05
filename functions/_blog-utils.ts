@@ -1,3 +1,4 @@
+import { blogCategory } from "../lib/blog-categories";
 import { blogPosts } from "../lib/blog-posts";
 
 export type BlogPostRecord = {
@@ -70,7 +71,7 @@ export function mapPost(row: BlogPostRecord) {
     slug: row.slug,
     title: row.title,
     excerpt: row.excerpt,
-    category: row.category,
+    category: blogCategory(row.category, row.slug),
     image: row.image,
     content: row.content,
     status: row.status,

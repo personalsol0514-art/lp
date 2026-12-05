@@ -43,25 +43,19 @@ export default function BlogPage() {
   };
 
   return (
-    <main className="bg-[#ffffff] text-[#3d5547]">
+    <main className="bg-[#FFFDF8] text-[#3A342F]">
+      <link rel="stylesheet" href="/blog-editorial.css" />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
       />
       <Header position="sticky" />
 
-      <section className="px-5 py-14 sm:px-8 sm:py-20">
-        <div className="mx-auto max-w-6xl">
-          <p className="text-xs font-black uppercase tracking-[0.2em] text-[#5f826a]">
-            Blog
-          </p>
-          <h1 className="mt-3 text-[2rem] font-black leading-tight sm:text-[3.4rem]">
-            NATURAL FITNESS ブログ
-          </h1>
-          <p className="mt-4 max-w-2xl text-sm font-medium leading-relaxed text-[#5f6862] sm:text-base">
-            ダイエット・姿勢改善・脚やせ・運動初心者向けに、無理なく身体を変えるためのヒントをお届けします。
-          </p>
-
+      <section className="px-5 pb-14 pt-1 sm:px-8 sm:pb-20">
+        <div className="mx-auto max-w-[1080px]">
+          <div className="pt-10 text-center sm:pt-16">
+            <h1 className="text-2xl font-bold tracking-wide text-[#3A342F] sm:text-4xl">NATURAL FITNESS ブログ</h1>
+          </div>
           <BlogIndexClient initialPosts={blogPosts} />
         </div>
       </section>

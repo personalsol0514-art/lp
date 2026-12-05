@@ -1,3 +1,4 @@
+import { blogCategory } from "../../lib/blog-categories";
 import {
   ensureBlogSchema,
   getDb,
@@ -17,7 +18,7 @@ async function readPayload(request: Request) {
   const title = String(body.title || "").trim();
   const slug = normalizeSlug(String(body.slug || ""));
   const excerpt = String(body.excerpt || "").trim();
-  const category = String(body.category || "お知らせ").trim();
+  const category = blogCategory(String(body.category || "").trim(), slug);
   const image = String(body.image || "/gallery-studio-interior.png").trim();
   const content = String(body.content || "").trim();
   const status = body.status === "published" ? "published" : "draft";

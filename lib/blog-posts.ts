@@ -12,6 +12,7 @@ export type BlogPost = {
   }>;
   sections: Array<{
     heading: string;
+    figure?: { src: string; caption: string };
     body: string[];
   }>;
 };
@@ -21,7 +22,7 @@ export const blogPosts: BlogPost[] = [
     slug: "diet-rebound-habits",
     date: "2026.05.14",
     publishedAt: "2026-05-14",
-    category: "ダイエット",
+    category: "悩み改善",
     title: "ダイエットが続かない人が見直したい3つの習慣",
     excerpt:
       "リバウンドを防ぐには、きつい制限よりも続けられる食事・運動・睡眠の整え方が大切です。",
@@ -47,6 +48,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         heading: "2. 運動はきつさより継続しやすさ",
+        figure: { src: "/photos/fv-coaching.jpg", caption: "マンツーマンでのトレーニング風景" },
         body: [
           "運動初心者の方ほど、最初から頑張りすぎると続きにくくなります。大切なのは、今の体力に合わせて、少しずつ身体を動かす頻度を増やすことです。",
           "NATURAL FITNESSでは、姿勢や身体の使い方も確認しながら、無理なく続けられるトレーニングを提案しています。",
@@ -65,7 +67,7 @@ export const blogPosts: BlogPost[] = [
     slug: "posture-check",
     date: "2026.05.10",
     publishedAt: "2026-05-10",
-    category: "姿勢改善",
+    category: "来店きっかけ",
     title: "猫背・反り腰が気になる方へ。姿勢改善で最初に見るポイント",
     excerpt:
       "姿勢の崩れは見た目だけでなく、身体の使い方にも影響します。まず確認したいポイントを紹介します。",
@@ -84,6 +86,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         heading: "最初に見るポイントは骨盤と背骨の位置",
+        figure: { src: "/trial-posture-check.png", caption: "体験で行う姿勢チェック" },
         body: [
           "姿勢改善では、骨盤や背骨の位置、肩の高さ、重心のかかり方などを確認します。どこか一部分だけを見るのではなく、全体のバランスを見ることが大切です。",
           "反り腰の方は腰を反らせて姿勢を保ちやすく、猫背の方は背中が丸くなって首や肩に負担がかかりやすい傾向があります。",
@@ -102,10 +105,10 @@ export const blogPosts: BlogPost[] = [
     slug: "beginner-personal-gym",
     date: "2026.05.06",
     publishedAt: "2026-05-06",
-    category: "初心者",
-    title: "ジムが初めてでも大丈夫？パーソナルジム体験の流れ",
+    category: "来店きっかけ",
+    title: "パーソナルジムは体験だけでも大丈夫？ 岡崎で初めて体験する方へ",
     excerpt:
-      "初めての方が不安になりやすい、持ち物・カウンセリング・体験トレーニングの流れをまとめました。",
+      "はい、体験だけでも大丈夫です。初回は0円・約60分。入会は持ち帰って検討できます。当日の流れをご紹介します。",
     image: "/gallery-studio-interior.png",
     relatedLinks: [
       { href: "/#goals", label: "運動初心者向けサポートを見る" },
@@ -121,6 +124,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         heading: "体験ではカウンセリングと姿勢チェックを行います",
+        figure: { src: "/trial-counseling.png", caption: "初回はカウンセリングから始めます。" },
         body: [
           "NATURAL FITNESSの体験では、まずお悩みや目標をお伺いします。その後、姿勢や身体の使い方を確認し、今の身体に合うトレーニングを体験していただきます。",
           "強い勧誘ではなく、どのような通い方が合うかを一緒に確認する時間です。",
