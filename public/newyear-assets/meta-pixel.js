@@ -1,7 +1,7 @@
 (function(w,d){
   if(!/^(www\.)?natural-fitness-gym\.jp$/.test(w.location.hostname)) return;
   var path=w.location.pathname.replace(/\/+$/,'');
-  if(!['/lp/newyear','/reserve','/thanks'].includes(path)) return;
+  if(!['/newyear','/lp/newyear','/reserve','/thanks'].includes(path)) return;
   if(w.nfMetaPixelReady) return;
   var id='1398705862293589';
   if(!w.fbq){
