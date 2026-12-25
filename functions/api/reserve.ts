@@ -1,4 +1,6 @@
+type LockStatement = { bind(...values: (string | number)[]): LockStatement; run(): Promise<{ meta: { changes: number } }> };
 type Env = {
+  BLOG_DB?: { prepare(sql: string): LockStatement };
   GOOGLE_CLIENT_ID?: string;
   GOOGLE_CLIENT_SECRET?: string;
   GOOGLE_REFRESH_TOKEN?: string;
@@ -21,6 +23,19 @@ type ReservePayload = {
 };
 
 const TIME_ZONE = "Asia/Tokyo";
+class SlotUnavailableError extends Error {}
+
+function validSlot(date: string, start: string, end: string) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return false;
+  const a = Date.parse(start), b = Date.parse(end);
+  if (!Number.isFinite(a) || !Number.isFinite(b) || a <= Date.now() || b - a !== 3600000) return false;
+  for (let h = 11; h < 20; h++) {
+    const expected = Date.parse(date + "T" + String(h).padStart(2, "0") + ":00:00+09:00");
+    if (a === expected && new Date(a + 9 * 3600000).toISOString().slice(0, 10) === date) return true;
+  }
+  return false;
+}
+
 const DEFAULT_RESERVE_FROM_EMAIL = "send@natural-fitness-gym.jp";
 
 function isBlank(value: string | undefined) {
@@ -212,6 +227,17 @@ async function createCalendarReservation(
   console.log("GOOGLE_CALENDAR_ID:", env.GOOGLE_CALENDAR_ID);
 
   const accessToken = await getGoogleAccessToken(env);
+  const calendarId = getCalendarId(env);
+  const busyResponse = await fetch("https://www.googleapis.com/calendar/v3/freeBusy", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${accessToken}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ timeMin: params.slotStartIso, timeMax: params.slotEndIso, timeZone: TIME_ZONE, items: [{ id: calendarId }] }),
+  });
+  if (!busyResponse.ok) throw new Error("空き状況を確認できませんでした。");
+  const data = await busyResponse.json() as { calendars?: Record<string, { busy?: unknown[]; errors?: unknown[] }> };
+  const calendar = data.calendars?.[calendarId];
+  if (!calendar || calendar.errors?.length || !Array.isArray(calendar.busy)) throw new Error("空き状況を確認できませんでした。");
+  if (calendar.busy.length || Date.parse(params.slotStartIso) <= Date.now()) throw new SlotUnavailableError("その時間枠は予約できなくなりました。別の日時をお選びください。");
   const response = await fetch(
     `https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(getCalendarId(env))}/events`,
     {
@@ -229,6 +255,7 @@ async function createCalendarReservation(
     },
   );
 
+  if (response.status === 409) throw new SlotUnavailableError("その時間枠は予約できなくなりました。別の日時をお選びください。");
   if (!response.ok) {
     const detail = await response.text();
     throw new Error(`Google calendar登録失敗: ${response.status} ${detail}`);
@@ -320,14 +347,23 @@ export async function onRequestPost(context: {
       );
     }
 
-    await createCalendarReservation(context.env, {
-      name,
-      email,
-      phone,
-      note,
-      slotStartIso,
-      slotEndIso,
-    });
+    if (!validSlot(selectedDate, slotStartIso, slotEndIso)) {
+      return Response.json({ success: false, message: "予約日時が正しくありません。空き枠を選び直してください。" }, { status: 400 });
+    }
+    const db = context.env.BLOG_DB;
+    if (!db) throw new Error("予約ロックが利用できません。");
+    const slotKey = String(Date.parse(slotStartIso));
+    const lockToken = crypto.randomUUID();
+    const now = Date.now();
+    await db.prepare("CREATE TABLE IF NOT EXISTS reservation_locks (slot TEXT PRIMARY KEY, token TEXT NOT NULL, expires INTEGER NOT NULL)").run();
+    const lock = await db.prepare("INSERT INTO reservation_locks(slot, token, expires) VALUES (?, ?, ?) ON CONFLICT(slot) DO UPDATE SET token=excluded.token, expires=excluded.expires WHERE reservation_locks.expires < ?").bind(slotKey, lockToken, now+120000, now).run();
+    if (!lock.meta.changes) throw new SlotUnavailableError("予約処理中です。別の日時をお選びください。");
+    try {
+      await createCalendarReservation(context.env, { name, email, phone, note, slotStartIso, slotEndIso });
+    } finally {
+      try { await db.prepare("DELETE FROM reservation_locks WHERE slot=? AND token=?").bind(slotKey, lockToken).run(); }
+      catch (error) { console.error("予約ロック解除失敗", error); }
+    }
 
     const adminTextBody = `体験予約フォームから新規送信がありました。
 
@@ -386,8 +422,7 @@ https://share.google/hpcGLzlxCvXok9nZE
 https://share.google/mGZNxrMdQfTS8wx2b
 
 ■ 持ち物
-・室内シューズ
-・動きやすい服装
+ウェア・室内シューズは無料レンタルできます。ご自身のものをご持参いただいても構いません。
 
 当日はお時間の5分前を目安にお越しください。
 
@@ -409,7 +444,7 @@ NATURAL FITNESS`;
         </div>
         <p><strong>■ 店舗情報</strong><br /><a href="https://share.google/hpcGLzlxCvXok9nZE">店舗はこちら</a></p>
         <p><strong>■ 駐車場</strong><br /><a href="https://share.google/mGZNxrMdQfTS8wx2b">駐車場はこちら</a></p>
-        <p><strong>■ 持ち物</strong><br />・室内シューズ<br />・動きやすい服装</p>
+        <p><strong>■ 持ち物</strong><br />ウェア・室内シューズは無料レンタルできます。ご自身のものをご持参いただいても構いません。</p>
         <p>当日はお時間の5分前を目安にお越しください。<br />※ご予約の変更・キャンセルは事前にご連絡ください。<br />※お問い合わせ先：<a href="tel:09018195050">090-1819-5050</a></p>
         <p>それではお会いできることを楽しみにしております。</p>
         <hr style="border: none; border-top: 1px solid #ddd; margin: 24px 0;" />
@@ -435,9 +470,12 @@ NATURAL FITNESS`;
     console.log("reserve API response:", { status: 200, message: "送信に成功しました。" });
     return Response.json({ success: true, message: "送信に成功しました。" });
   } catch (error) {
+    if (error instanceof SlotUnavailableError) {
+      return Response.json({ success: false, message: error.message }, { status: 409 });
+    }
     console.error("reserve API error:", error);
     const message =
-      error instanceof Error ? `送信エラー: ${error.message}` : "送信に失敗しました。";
+      "予約処理に失敗しました。時間をおいて再度お試しください。";
     console.log("reserve API response:", { status: 500, message });
     return Response.json({ success: false, message }, { status: 500 });
   }

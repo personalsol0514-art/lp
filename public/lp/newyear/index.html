@@ -1,0 +1,1243 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;600;700&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<title>岡崎市のパーソナルジム｜新春無料体験キャンペーン｜Natural Fitness</title>
+<style>
+:root { --ink:#1f4036; --body:#3c554e; --paper:#fcfaf4; --green:#155645; --gold:#a05c37; --line:#d6dfd6; --sans:"Hiragino Sans","Yu Gothic Medium",Meiryo,sans-serif; --serif:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif CJK JP",serif; }
+* { box-sizing:border-box; }
+html { scroll-padding-top:24px; }
+body { margin:0; color:var(--ink); background:var(--paper); font:16px/1.85 "Hiragino Sans","Yu Gothic Medium",Meiryo,sans-serif; -webkit-font-smoothing:antialiased; }
+img { display:block; width:100%; object-fit:cover; }
+h1,h2,h3,p,figure { margin:0; }
+h1,h2 { font-family:var(--serif); font-weight:600; letter-spacing:.035em; line-height:1.46; }
+h2 { font-size:clamp(30px,3.1vw,44px); }
+a { color:inherit; text-underline-offset:5px; }
+a:focus-visible,summary:focus-visible { outline:3px solid #b27547; outline-offset:6px; }
+.wrap { width:min(1160px,89%); margin:auto; }
+header .wrap,nav,.brand,.logo,.action,footer .wrap { display:flex; align-items:center; }
+header .wrap,footer .wrap { justify-content:space-between; }
+header .wrap { min-height:88px; }
+a.brand { gap:11px; text-decoration:none; font:600 27px/1.05 Georgia,serif; letter-spacing:-.045em; }
+.logo { width:30px; height:34px; position:relative; }
+.logo:before,.logo:after { content:""; position:absolute; width:14px; height:23px; border-radius:0 100%; background:#477d65; left:0; top:9px; }
+.logo:after { border-radius:100% 0; width:15px; height:29px; left:15px; top:1px; background:#94ac8c; }
+nav { gap:32px; font-size:14px; font-weight:bold; }
+nav a { text-decoration:none; }
+nav a:hover { text-decoration:underline; }
+nav a:last-child { border:1px solid #77968a; border-radius:40px; padding:7px 22px; }
+.hero { display:grid; grid-template-columns:46% 54%; align-items:center; padding:18px 0 56px; }
+.hero figure { grid-column:2; grid-row:1; }
+.hero img { aspect-ratio:1.07; border-radius:130px 6px 130px 6px; object-position:48% center; }
+.hero-media { position:relative; overflow:hidden; border-radius:130px 6px 130px 6px; background:#e8ece8; }
+.hero-video { display:block; width:100%; aspect-ratio:1.07; object-fit:cover; object-position:center; }
+.hero-video-toggle { position:absolute; right:18px; bottom:18px; display:grid; place-items:center; width:42px; height:42px; padding:0; border:1px solid #ffffffb8; border-radius:50%; color:#fff; background:#163d33a8; font:700 14px/1 var(--sans); cursor:pointer; backdrop-filter:blur(6px); }
+.hero-video-toggle:hover { background:#163d33d9; }
+.hero-video-toggle:focus-visible { outline:3px solid #fff; outline-offset:3px; }
+.hero-copy { padding:10px 22px 10px 0; grid-row:1; grid-column:1; }
+.location { font-weight:600; font-size:14px; letter-spacing:.05em; color:var(--green); }
+.location:before { content:""; display:inline-block; width:26px; height:1px; background:currentColor; margin:0 12px 5px 0; }
+h1 { font-size:clamp(36px,4.3vw,60px); letter-spacing:.025em; line-height:1.36; margin:22px 0; }
+h1 em { font-style:normal; background:linear-gradient(transparent 78%,#e6e6c8 78%,#e6e6c8 93%,transparent 93%); }
+.intro { color:var(--body); font-size:clamp(14px,1.3vw,17px); line-height:1.95; }
+.action { text-decoration:none; justify-content:space-between; background:var(--green); color:white; border-radius:48px; gap:18px; padding:16px 26px 16px 34px; font-size:17px; font-weight:700; width:min(370px,100%); min-height:61px; }
+.action:after, .go:after { content:""; display:block; flex:none; width:9px; height:9px; border:solid currentColor; border-width:1.5px 1.5px 0 0; transform:rotate(45deg); }
+.action:hover { background:#0c4435; }
+.hero .action { margin-top:28px; }
+.caption { font-size:13px; color:#536961; margin-top:8px; }
+.hero .caption { width:min(370px,100%); text-align:center; }
+.date { color:#89502b; font-size:14px; font-weight:700; letter-spacing:.06em; }
+.season-banner {
+  grid-area:1 / 2; align-self:end; justify-self:end; z-index:1;
+  width:clamp(180px,18vw,232px); margin:0 12px -6px 0;
+  display:grid; grid-template-columns:1fr; text-align:center; text-decoration:none;
+  color:#fff9ea; background-color:#a42239;
+  background-image:repeating-linear-gradient(60deg,transparent 0 16px,#f3d9a314 17px,transparent 18px 34px),repeating-linear-gradient(-60deg,transparent 0 16px,#f3d9a314 17px,transparent 18px 34px);
+  border:4px solid #fff9ef; border-radius:32px 9px 32px 9px; overflow:hidden;
+  box-shadow:0 8px 24px #46121e40;
+}
+.season-title { padding:10px 6px 6px; font:600 clamp(14px,1.45vw,19px)/1.45 var(--serif); letter-spacing:.03em; white-space:nowrap; }
+.season-title span { color:#ffdfa0; font-size:.7em; padding:0 .55em; vertical-align:.1em; }
+.season-price { margin:0 17px; border-top:1px solid #f6d89c70; padding:1px 0 5px; font:600 15px/1.2 var(--serif); }
+.season-price strong { font:400 48px/1 Georgia,serif; margin:0 2px 0 8px; }
+.season-link { color:#521824; background:linear-gradient(105deg,#e4bc72,#ffe6ae 55%,#e2b86d); padding:8px 12px; font-size:12px; font-weight:700; letter-spacing:.04em; }
+.season-link::after { content:" ↘"; }
+.season-banner:hover .season-link { text-decoration:underline; }
+.concerns { --concern-ink:#282620; color:var(--concern-ink); background:#e6e5e0; padding:0 0 26px; }
+.concerns-panel { width:min(100%,590px); margin:auto; }
+.concerns-heading { position:relative; padding:56px 22px 23px; isolation:isolate; overflow:hidden; }
+.concerns-script { color:#dbd9d1; font:italic clamp(57px,14vw,95px)/1 "Snell Roundhand","Apple Chancery",cursive; position:absolute; top:19px; left:1px; z-index:-1; transform:rotate(-7deg); }
+.concerns-heading p { font-size:clamp(12px,3.4vw,17px); font-weight:700; line-height:1.5; }
+.concerns h2 { font-family:inherit; font-size:clamp(22px,6.05vw,36px); line-height:1.42; letter-spacing:.04em; font-weight:800; }
+.concerns-photo { height:clamp(170px,52vw,300px); position:relative; }
+.concerns-photo::after { position:absolute; inset:0; content:""; background:#38633524; }
+.concerns-photo img { height:100%; object-position:center top; }
+.concerns-list { position:relative; width:76%; margin:clamp(-176px,-32vw,-124px) auto 0; padding:19px clamp(12px,3.7vw,26px); background:#fff; border:2px solid #67675a; box-shadow:0 1px 4px #2420192b; list-style:none; display:grid; gap:11px; }
+.concerns-list li { position:relative; padding-left:26px; font-size:clamp(12px,3.1vw,16px); font-weight:700; line-height:1.5; }
+.concerns-list li::before { content:""; position:absolute; left:0; top:1px; width:16px; height:16px; border:1.5px solid #575549; border-radius:2px; }
+.concerns-list li::after { content:""; position:absolute; left:5px; top:-1px; width:14px; height:8px; border:solid #d1a313; border-width:0 0 3px 3px; transform:rotate(-45deg); }
+.concerns-conversation { display:grid; grid-template-columns:32% 1fr; align-items:center; gap:8px; margin:27px 13px 0; }
+.concerns-illustration { aspect-ratio:1; background-image:url("/newyear-assets/concerns-illustration.webp"); background-size:200% 100%; background-repeat:no-repeat; }
+.concerns-woman { background-position:left center; align-self:end; transform:scale(1.22); transform-origin:right bottom; }
+.concerns-bubbles { list-style:none; padding:0; margin:0; display:grid; gap:8px; }
+.concerns-bubbles li { background:#faf9f6; border:1.4px solid #676257; border-radius:32px; padding:11px 9px; text-align:center; font-size:clamp(11px,3vw,16px); font-weight:700; line-height:1.5; }
+.concerns-message { position:relative; overflow:hidden; color:#244535; background:linear-gradient(145deg,#d7e3d8 0%,#edf2ea 55%,#dfe9dc 100%); padding:42px 0 30px; }
+.concerns-message::before { content:""; position:absolute; width:180px; height:180px; border:1px solid #88a78f55; border-radius:50%; top:-105px; right:-70px; box-shadow:0 0 0 28px #88a78f16,0 0 0 56px #88a78f10; }
+.concerns-message-inner { width:min(100%,590px); margin:auto; position:relative; }
+.concerns-outro { text-align:center; padding:0 18px; font-family:var(--serif); font-size:clamp(17px,4.7vw,25px); line-height:1.85; letter-spacing:.04em; font-weight:700; }
+.concerns-outro strong { color:#84632d; font-weight:700; }
+.concerns-ready { background-position:right center; width:min(78%,380px); margin:8px auto 0; }
+.concerns-rule { height:3px; margin:-12px 16px 0; background:linear-gradient(90deg,#9ab39e 23%,transparent 23% 32%,#9ab39e 32% 67%,transparent 67% 76%,#9ab39e 76%); }
+.fitness-points { color:#24231e; background:#f4f3ef; }
+.fitness-points-panel { width:min(100%,590px); margin:auto; padding:clamp(54px,17vw,90px) 0 clamp(45px,15vw,78px); border-bottom:4px solid #e7d480; background:repeating-linear-gradient(-47deg,#fffef6 0 3px,#fbf9e8 3px 6px); }
+.fitness-points-heading { position:relative; isolation:isolate; text-align:center; padding:0 9px; margin-bottom:clamp(22px,6.3vw,34px); }
+.fitness-points-script { position:absolute; top:-.63em; left:7px; z-index:-1; color:#d9d7cb; font:italic clamp(52px,16vw,92px)/1 "Snell Roundhand","Apple Chancery",cursive; transform:rotate(-7deg); }
+.fitness-points-heading h2 { font-family:inherit; font-size:clamp(18px,5.15vw,29px); font-weight:800; line-height:1.45; letter-spacing:.035em; }
+.fitness-points-highlight { display:inline-block; margin-top:5px; padding:0 .24em .08em; font-size:1.37em; line-height:1.2; background:linear-gradient(transparent 44%,#f6d530 44%); }
+.fitness-points-list { list-style:none; width:77%; margin:0 auto; padding:0; display:grid; gap:clamp(19px,6vw,34px); }
+.fitness-point { background:white; border:1px solid #59584e; box-shadow:0 1px 2px #38332b28; }
+.fitness-point-photo { position:relative; }
+.fitness-point-photo img { aspect-ratio:4/3; object-position:50% 36%; }
+.fitness-point:first-child img { object-position:50% 39%; }
+.fitness-point-ribbon { position:absolute; top:0; left:4px; display:grid; justify-items:center; min-width:clamp(40px,14vw,65px); padding:6px 5px 17px; color:#fffdf0; background:#306538; font:italic clamp(12px,3.65vw,18px)/1.05 "Snell Roundhand","Apple Chancery",cursive; clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%); }
+.fitness-point-ribbon b { font-size:1.42em; font-weight:700; padding-top:2px; }
+.fitness-point h3 { text-align:center; border-top:1px solid #59584e; padding:15px 12px 8px; font-size:clamp(13px,3.7vw,19px); letter-spacing:.035em; font-weight:800; line-height:1.52; }
+.fitness-point > p { margin:0; padding:0 clamp(16px,5vw,28px) 20px; color:#5c5a51; font-size:clamp(11px,3vw,15px); line-height:1.9; text-align:left; }
+.about { position:relative; overflow:hidden; padding:clamp(80px,10vw,138px) 0 clamp(92px,12vw,160px); background:#fff; }
+.about-lead { position:relative; z-index:1; text-align:center; }
+.about-word { position:absolute; z-index:-1; top:clamp(-72px,-6vw,-35px); left:50%; transform:translateX(-50%); color:#edf0eb; font:800 clamp(95px,18vw,220px)/.8 Arial,sans-serif; letter-spacing:.01em; white-space:nowrap; }
+.about-lead h2 { padding-top:clamp(33px,7vw,76px); font-family:var(--sans); font-size:clamp(29px,4vw,48px); font-weight:800; letter-spacing:.02em; }
+.about-lead p { max-width:660px; margin:18px auto 0; color:var(--body); font-size:15px; line-height:2; }
+.about-main-photo { width:min(100%,980px); margin:clamp(36px,5vw,62px) auto 0; }
+.about-main-photo img { width:100%; aspect-ratio:2.04; object-position:50% 38%; }
+.about-feature { position:relative; margin-top:clamp(90px,13vw,170px); }
+.about-feature-copy { position:relative; z-index:3; max-width:820px; margin:auto; }
+.about-ghost { position:absolute; z-index:-1; top:-.55em; left:-.06em; color:#eef0ed; font:800 clamp(78px,12vw,158px)/.85 Arial,sans-serif; letter-spacing:-.05em; white-space:nowrap; }
+.about-feature h3 { font-family:var(--sans); font-size:clamp(24px,3.1vw,37px); line-height:1.5; font-weight:800; letter-spacing:.025em; }
+.about-feature-copy p { max-width:720px; margin-top:19px; color:var(--body); font-size:15px; line-height:2; }
+.about-visual { position:relative; width:min(92%,920px); min-height:clamp(310px,45vw,520px); margin:clamp(37px,5vw,64px) auto 0; }
+.about-visual::before { content:""; position:absolute; z-index:0; width:61%; height:68%; right:4%; bottom:0; background:var(--about-block,#d5a628); }
+.about-visual img { position:relative; z-index:1; width:67%; aspect-ratio:1.52; object-position:center; box-shadow:0 18px 36px #263c3220; }
+.about-ribbon { position:absolute; z-index:2; display:flex; align-items:center; width:77%; min-height:112px; left:-4%; bottom:5%; padding:12px 7%; color:#fff; background:linear-gradient(168deg,transparent 0 12%,var(--ribbon-a,#35999c) 12% 43%,var(--ribbon-b,#236a81) 43% 62%,var(--ribbon-c,#284d7e) 62% 88%,transparent 88%); transform:rotate(19deg); font:700 clamp(38px,7vw,80px)/1 Arial,sans-serif; letter-spacing:-.035em; text-shadow:0 2px 2px #0002; }
+.about-feature.reverse .about-feature-copy { padding-left:10%; }
+.about-feature.reverse .about-ghost { left:auto; right:-.03em; }
+.about-feature.reverse .about-visual::before { right:auto; left:3%; }
+.about-feature.reverse .about-visual img { margin-left:auto; }
+.about-feature.reverse .about-ribbon { left:auto; right:-5%; transform:rotate(-18deg); justify-content:flex-end; }
+.about-feature.private { --about-block:#d6a21c; --ribbon-a:#d7aa14; --ribbon-b:#de6e31; --ribbon-c:#2f786a; }
+.about-feature.personal { --about-block:#244f82; --ribbon-a:#2a9da3; --ribbon-b:#377c9d; --ribbon-c:#244f82; }
+.about-feature.weekly { --about-block:#a71965; --ribbon-a:#d62d35; --ribbon-b:#84305f; --ribbon-c:#37538d; }
+.newyear { position:relative; isolation:isolate; overflow:hidden; padding:clamp(78px,10vw,128px) 0; background:#fff; }
+.newyear-backdrop { display:none; }
+.newyear::after { display:none; }
+.campaign-card { position:relative; width:min(100%,880px); margin:auto; overflow:hidden; padding:clamp(30px,5vw,58px) clamp(22px,4.5vw,48px) clamp(38px,6vw,66px); background:#d8bd2c; border:1px solid #b48d0d; box-shadow:0 28px 65px #4e44303b, inset 0 0 0 7px #efd75c; }
+.campaign-card::before,.campaign-card::after { content:""; position:absolute; z-index:0; width:210px; height:46px; background:repeating-linear-gradient(90deg,transparent 0 14px,#f7eaa9 14px 18px); opacity:.8; }
+.campaign-card::before { left:-38px; top:49%; }
+.campaign-card::after { right:-42px; top:25%; transform:rotate(90deg); }
+.campaign-ornament { position:absolute; z-index:0; inset:0; width:100%; height:100%; object-fit:cover; pointer-events:none; }
+.campaign-content { position:relative; z-index:1; }
+.campaign-paper { position:relative; width:min(88%,700px); margin:0 auto 30px; padding:clamp(28px,4.5vw,47px) clamp(18px,5vw,56px); background:#fffdf4f2; transform:rotate(-1.6deg); clip-path:polygon(4% 3%,96% 0,100% 87%,58% 100%,5% 91%,0 18%); text-align:center; filter:drop-shadow(0 12px 13px #5d4a1430); }
+.campaign-paper::before { content:""; position:absolute; z-index:-1; inset:8px; border:4px double #d1b52d; clip-path:inherit; opacity:.45; }
+.campaign-kicker { color:#1e3e72; font-size:clamp(13px,2vw,19px); font-weight:800; letter-spacing:.08em; }
+.campaign-paper h2 { margin:7px 0 18px; color:#17376c; font-family:var(--sans); font-size:clamp(30px,5.3vw,57px); font-weight:900; line-height:1.22; letter-spacing:.01em; text-shadow:0 1px #fff; }
+.campaign-deadline { display:inline-flex; align-items:center; gap:9px; padding:7px 13px; color:#fff; background:#1f3f76; font-size:clamp(13px,2vw,19px); font-weight:800; }
+.campaign-deadline span { padding-left:9px; border-left:1px solid #fff8; }
+.campaign-offer { width:min(94%,760px); margin:auto; padding:clamp(25px,4vw,43px) clamp(22px,4.5vw,42px); background:#fffdf5f5; border:1px solid #e3d4a0; color:#b92520; box-shadow:0 8px 20px #72570b20; }
+.campaign-plan { display:inline-block; padding:4px 9px; background:#fff36d; font-size:clamp(13px,2vw,18px); font-weight:900; }
+.campaign-offer-lead { margin:12px 0 8px; font-size:clamp(18px,2.7vw,28px); font-weight:800; }
+.campaign-main { display:grid; grid-template-columns:minmax(0,.95fr) minmax(0,1.25fr); align-items:center; border-top:1px solid #cf6a62; border-bottom:1px solid #cf6a62; padding:17px 0 14px; }
+.campaign-main-copy { padding-right:18px; text-align:left; }
+.campaign-main-copy span { display:block; font-size:clamp(17px,2.5vw,25px); font-weight:900; line-height:1.35; }
+.campaign-main-copy b { display:inline-block; margin-top:11px; padding:6px 12px; color:#fff; background:#c83228; clip-path:polygon(0 0,88% 0,100% 50%,88% 100%,0 100%); font-size:clamp(14px,2vw,20px); }
+.campaign-zero { display:flex; align-items:flex-end; justify-content:center; gap:7px; white-space:nowrap; }
+.campaign-zero i { align-self:center; margin-right:1px; padding:5px 9px; color:#fff; background:#c83228; font-size:clamp(13px,1.8vw,18px); font-style:normal; font-weight:900; line-height:1.2; }
+.campaign-zero strong { font:800 clamp(96px,16vw,166px)/.76 Georgia,serif; letter-spacing:-.06em; }
+.campaign-zero em { padding-bottom:6px; color:#111; font-size:clamp(22px,3.8vw,39px); font-style:normal; font-weight:800; }
+.campaign-price { display:grid; grid-template-columns:1.45fr .85fr; margin-top:18px; border-bottom:1px solid #cf6a62; }
+.campaign-price div { padding:5px 14px 18px; text-align:center; white-space:nowrap; }
+.campaign-price div + div { border-left:1px solid #cf6a62; }
+.campaign-price span { display:block; margin-bottom:3px; font-size:14px; font-weight:800; }
+.campaign-price strong { font:800 clamp(44px,7vw,78px)/1 Arial,sans-serif; }
+.campaign-price small { color:#222; font-size:14px; font-weight:700; }
+.campaign-total { display:flex; align-items:center; justify-content:center; gap:12px; margin:15px 0 0; font-size:clamp(15px,2.2vw,22px); font-weight:900; }
+.campaign-total strong { padding:2px 8px; color:#fff; background:#c83228; font-size:1.35em; }
+.campaign-rule { display:flex; align-items:center; justify-content:center; gap:14px; margin:21px auto 0; color:#af2b24; font-weight:800; }
+.campaign-rule b { padding:5px 15px 5px 10px; color:#fff; background:#c5372c; clip-path:polygon(0 0,91% 0,100% 50%,91% 100%,0 100%); }
+.campaign-notes { margin:18px auto 0; color:#5a4436; font-size:12px; line-height:1.7; text-align:left; }
+details { border-top:1px solid #cbd5cb; border-bottom:1px solid #cbd5cb; margin-top:23px; font-size:14px; }
+summary { cursor:pointer; display:flex; justify-content:space-between; align-items:center; padding:13px 0; font-weight:bold; list-style:none; }
+summary::-webkit-details-marker { display:none; }
+summary:after { content:"＋"; }
+details[open] summary:after { content:"−"; }
+details p { margin-bottom:15px; color:var(--body); }
+.trial { padding:80px 0 92px; background:#f5e8d8; }
+.trial header { text-align:center; margin-bottom:34px; }
+.trial header .date { color:#a07446; }
+.trial header h2 { color:#6d451d; }
+.trial-list { display:flex; flex-direction:column; gap:24px; width:min(100%,720px); margin:auto; }
+.trial-list article { position:relative; display:grid; grid-template-columns:minmax(0,1fr) 210px; align-items:center; gap:28px; min-height:190px; padding:34px 38px; background:#fff; }
+.trial-list article:not(:last-child)::after { content:""; position:absolute; z-index:2; right:0; bottom:-24px; left:0; height:25px; background:#fff; clip-path:polygon(0 0,50% 88%,100% 0,100% 5%,50% 100%,0 5%); }
+.trial-list img { width:100%; aspect-ratio:1.42; border-radius:10px; object-position:50% 42%; box-shadow:none; }
+.trial-copy { min-width:0; }
+.trial-head { display:flex; align-items:center; gap:14px; margin-bottom:13px; }
+.trial-icon { flex:0 0 34px; width:34px; height:34px; color:#baa999; }
+.trial-icon * { vector-effect:non-scaling-stroke; }
+.trial-list h3 { color:#6d451d; font-size:24px; margin:0; line-height:1.35; }
+.trial-list p { color:#78532d; font-size:15px; line-height:1.85; }
+.trial-time { display:inline-flex; align-items:center; margin-left:auto; padding:3px 9px; border-radius:3px; color:#fff; background:#b9aca0; font:700 12px/1.4 var(--sans); letter-spacing:.08em; }
+.trial-break { display:none; }
+.closing { background:#edf2e9; padding:68px 0; text-align:center; }
+.closing p { margin:13px auto 20px; }
+.closing .action { margin:auto; }
+footer .wrap { gap:25px; padding:36px 0; }
+footer .address { color:var(--body); font-size:14px; line-height:1.9; }
+@media(max-width:940px) {
+  .hero { grid-template-columns:48% 52%; }
+  .hero img { aspect-ratio:.83; border-radius:85px 6px; }
+  .hero-media { border-radius:85px 6px; }
+  .hero-video { aspect-ratio:.83; }
+  .action { padding:15px 22px; font-size:15px; }
+  .location { font-size:13px; }
+  .location:before { display:none; }
+  .ticket { min-height:350px; padding:30px 5%; }
+  .gift-grid { gap:5%; }
+  .trial-list { width:min(100%,680px); }
+  .pass header b { font-size:17px; }
+  .about-feature-copy { max-width:700px; }
+  .about-visual { width:96%; }
+}
+@media(max-width:740px) {
+  .wrap { width:min(100% - 40px,540px); }
+  header .wrap { min-height:62px; }
+  .brand .logo { transform:scale(.8); transform-origin:left; width:23px; }
+  a.brand { font-size:21px; gap:9px; }
+  nav .wide { display:none; }
+  nav a:last-child { font-size:12px; padding:5px 13px; }
+  .hero { display:flex; flex-direction:column; padding:4px 0 22px; align-items:stretch; }
+  .hero figure { order:-1; }
+  .hero img { aspect-ratio:1.38; border-radius:62px 5px 62px 5px; object-position:50% 28%; }
+  .hero-media { border-radius:62px 5px 62px 5px; }
+  .hero-video { aspect-ratio:1.38; object-position:50% 36%; }
+  .hero-video-toggle { right:12px; bottom:12px; width:38px; height:38px; }
+  .hero-copy { padding:19px 0 0; }
+  .location { font-size:12px; }
+  .location:before { display:inline-block; width:17px; margin-right:8px; }
+  h1 { font-size:clamp(24px,7.8vw,42px); line-height:1.46; letter-spacing:0; margin:7px 0 11px; }
+  .break { display:none; }
+  .hero .action { margin:18px auto 0; }
+  .action { justify-content:space-between; min-height:55px; font-size:16px; width:100%; padding:15px 24px; }
+  .hero .caption { font-size:12px; width:100%; }
+  .season-banner { width:100%; margin:20px 0 0; grid-template-columns:1fr auto; align-items:center; border-width:2px; border-radius:20px 7px 20px 7px; }
+  .season-title { padding:11px 5px 11px 9px; font-size:clamp(13px,4.25vw,21px); letter-spacing:.02em; }
+  .season-title span { padding:0 .2em; }
+  .season-price { margin:8px 0; padding:0 12px 0 9px; border:0; border-left:1px solid #f6d89c70; font-size:12px; }
+  .season-price strong { font-size:39px; margin-left:4px; }
+  .season-link { grid-column:1 / -1; padding:7px; }
+  .gift { padding:62px 0; }
+  .gift-head { margin-bottom:29px; }
+  .gift-grid { display:flex; flex-direction:column; gap:22px; align-items:stretch; }
+  .gift .date { font-size:12px; margin:15px auto 12px; }
+  h2 { font-size:clamp(25px,7vw,34px); }
+  .gift-copy>p:not(.gift-copy-label), .trial-list p, .closing p { font-size:15px; }
+  .ticket { min-height:0; padding:23px 6%; border-radius:22px 6px 22px 6px; }
+  .pass { padding:20px 7%; transform:none; }
+  .pass header b { font-size:16px; }
+  .pass-bonus { padding:22px 0 19px; }
+  .pass-plus { font-size:64px; }
+  .pass-bonus strong { font-size:19px; }
+  .stamps { gap:8px; }
+  .stamps span { width:min(16%,47px); font-size:17px; }
+  .pass-foot { font-size:12px; }
+  .pass-foot b { font-size:15px; }
+  .gift-copy { padding:25px 22px; border-radius:6px 24px 6px 6px; }
+  .about { padding:76px 0 88px; }
+  .about-word { top:-27px; font-size:26vw; }
+  .about-lead h2 { padding-top:22px; }
+  .about-lead p { font-size:14px; text-align:left; }
+  .about-main-photo { width:calc(100% + 40px); margin-left:-20px; }
+  .about-main-photo img { aspect-ratio:1.38; }
+  .about-feature { margin-top:96px; }
+  .about-feature-copy,.about-feature.reverse .about-feature-copy { padding:0; }
+  .about-ghost,.about-feature.reverse .about-ghost { top:-.58em; left:-.04em; right:auto; font-size:22vw; }
+  .about-feature h3 { font-size:23px; }
+  .about-feature-copy p { font-size:14px; }
+  .about-visual { width:100%; min-height:320px; margin-top:34px; }
+  .about-visual img { width:82%; aspect-ratio:1.35; }
+  .about-visual::before { width:72%; height:70%; }
+  .about-feature.reverse .about-visual img { margin-left:auto; }
+  .about-ribbon,.about-feature.reverse .about-ribbon { width:92%; min-height:78px; left:-9%; right:auto; bottom:3%; padding:8px 11%; transform:rotate(17deg); font-size:12vw; }
+  .about-feature.reverse .about-ribbon { left:auto; right:-9%; transform:rotate(-17deg); }
+  .newyear { padding:64px 0; }
+  .newyear .wrap { width:calc(100% - 24px); }
+  .campaign-card { padding:20px 12px; }
+  .campaign-paper { width:94%; margin-bottom:18px; transform:rotate(-1deg); }
+  .campaign-deadline { flex-wrap:wrap; justify-content:center; gap:5px; }
+  .campaign-offer { width:96%; padding:23px 16px; }
+  .campaign-main { grid-template-columns:.92fr 1.18fr; padding-block:14px 11px; }
+  .campaign-main-copy { padding-right:8px; }
+  .campaign-main-copy span { font-size:14px; letter-spacing:-.04em; white-space:nowrap; }
+  .campaign-main-copy b { margin-top:7px; padding:4px 9px; font-size:12px; }
+  .campaign-zero { gap:3px; }
+  .campaign-zero i { margin-right:0; padding:4px 5px; font-size:10px; }
+  .campaign-zero strong { font-size:84px; }
+  .campaign-zero em { padding-bottom:4px; font-size:23px; }
+  .campaign-price { grid-template-columns:1.4fr .8fr; }
+  .campaign-price span { font-size:12px; }
+  .campaign-price div { padding-inline:6px; }
+  .campaign-price strong { font-size:clamp(35px,11vw,46px); }
+  .campaign-price small { font-size:12px; }
+  .campaign-rule { align-items:flex-start; gap:9px; font-size:12px; }
+  .trial { padding:54px 0 66px; }
+  .trial header { margin-bottom:25px; }
+  .trial-list { gap:20px; width:100%; }
+  .trial-list article { grid-template-columns:minmax(0,1fr) 36%; gap:13px; min-height:174px; padding:27px 18px 27px 22px; }
+  .trial-list article:not(:last-child)::after { bottom:-20px; height:21px; }
+  .trial-head { gap:9px; margin-bottom:10px; }
+  .trial-icon { flex-basis:27px; width:27px; height:27px; }
+  .trial-list h3 { font-size:19px; }
+  .trial-list p { font-size:13px; line-height:1.75; }
+  .trial-list img { aspect-ratio:1.25; border-radius:8px; object-fit:cover; }
+  .trial-time { margin-left:5px; padding:2px 6px; font-size:10px; }
+  .trial-break { display:block; }
+  .closing { padding:48px 0; }
+  footer .wrap { flex-direction:column; align-items:flex-start; gap:13px; padding:30px 0; }
+  footer .address { font-size:13px; }
+}
+@media(max-width:359px) {
+  .concerns-heading { padding-inline:15px; }
+  .concerns h2 { font-size:20px; }
+  .concerns-list { width:84%; }
+  .wrap { width:calc(100% - 30px); }
+  .location { font-size:11px; }
+  a.brand { font-size:18px; }
+  h2 { font-size:23px; }
+  .action { font-size:14px; }
+  .pass header b { font-size:14px; }
+  .pass header span { font-size:11px; }
+}
+
+/* v45 conversion and accessible campaign details */
+.hero-free{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:14px 0 0;color:white;font-size:13px;line-height:1.4}
+.hero-free strong{background:#fff6d9;color:#ad2a22;padding:5px 12px;border-radius:4px;font-size:18px;font-weight:800}
+.hero-free span{text-shadow:0 1px 6px #14233c;font-weight:700}
+.campaign-details{max-width:880px;margin:18px auto 0;padding:18px 18px 8px;color:#4d4638;background:#fffaf0;border:1px solid #dbc17b;font-size:13px;line-height:1.75}
+.campaign-details p{margin:0 0 6px}.campaign-condition{color:#a62b26;font-size:15px;font-weight:700}
+.campaign-condition strong{display:inline-block;background:#b93128;color:white;padding:2px 8px;margin-right:5px}
+.lp-inline-cta{text-align:center;margin:20px auto 4px;color:#183665;max-width:520px}
+.lp-inline-cta p{font-size:16px;font-weight:800;margin:0 0 10px}
+.lp-inline-cta .action{display:flex;align-items:center;justify-content:center;width:100%;padding:15px 10px;font-size:16px;line-height:1.4;box-sizing:border-box;min-height:50px}
+.lp-inline-cta small{display:block;font-size:12px;margin-top:10px;color:#514737}
+.points-cta{width:calc(100% - 44px);margin:26px auto 0}
+.lp-voices,.lp-trainer{background:#fffaf0;padding:65px 0;color:#183665;text-align:center}
+.lp-trainer{background:#f4ead0}.lp-section-en{font-size:13px;letter-spacing:.18em;font-weight:700;color:#9e741f;margin:0 0 6px}
+.lp-voices h2,.lp-trainer h2{font-size:clamp(24px,4vw,36px);line-height:1.4;margin:0 0 26px;color:#183665}
+.voice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;text-align:left}
+.voice-grid article{background:white;border:1px solid #dfc887;padding:24px;border-radius:4px}
+.voice-grid article p{font-size:13px;font-weight:700;color:#a62b26;margin:0 0 12px}
+.voice-grid blockquote{font-size:16px;line-height:1.8;margin:0;color:#253f5f}
+.voice-note{font-size:12px;line-height:1.7;margin:15px 0 0;text-align:left;color:#655c4e}
+.trainer-profile{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;text-align:left;max-width:800px;margin:auto}
+.trainer-profile img{width:100%;max-height:360px;object-fit:contain;background:#fffdf5}
+.trainer-profile h3{font-size:25px;margin:0 0 10px}.trainer-profile p{font-size:15px;line-height:1.85;margin:8px 0}.trainer-qualification{font-weight:700;color:#a62b26}
+.closing-offer{font-weight:800}
+@media(max-width:700px){.hero-free{gap:4px 8px;font-size:11px;margin-top:11px}.hero-free strong{font-size:15px;padding:4px 8px}.homepage-fv-copy{bottom:110px}.homepage-fv-sticky{font-size:clamp(13px,3.9vw,16px);gap:7px}.campaign-details{margin:12px 4px 0;padding:14px}.campaign-condition{font-size:14px}.voice-grid{grid-template-columns:1fr}.lp-voices,.lp-trainer{padding:44px 0}.trainer-profile{grid-template-columns:1fr;gap:15px}.trainer-profile img{max-height:300px}.lp-voices .wrap,.lp-trainer .wrap{width:calc(100% - 44px)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+</style>
+<style>
+/* Generated Japanese New Year artwork with precise, editable HTML copy overlay. */
+.campaign-card {
+  container-type:inline-size;
+  aspect-ratio:1122 / 1402;
+  padding:0;
+  background:#d7b82b;
+  border:1px solid #b48d0d;
+  box-shadow:0 28px 65px #4e44303b;
+}
+.campaign-card,.campaign-card * { font-family:var(--sans); }
+.campaign-card::before,.campaign-card::after { display:none; }
+.campaign-ornament { object-fit:fill; }
+.campaign-content { position:absolute; inset:0; }
+.campaign-paper {
+  position:absolute;
+  top:5.1%; left:12%;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  width:76%; height:35.5%;
+  margin:0; padding:1.5% 3% 0;
+  background:transparent; border:0; box-shadow:none; filter:none;
+  clip-path:none; transform:none;
+}
+.campaign-paper::before { display:none; }
+.campaign-kicker { font-size:clamp(9px,2.2cqw,18px); }
+.campaign-paper h2 {
+  margin:1.5% 0 3%;
+  font-size:clamp(24px,6.1cqw,54px);
+  line-height:1.17;
+}
+.campaign-deadline {
+  gap:clamp(4px,1.1cqw,9px);
+  padding:clamp(4px,1cqw,8px) clamp(7px,1.7cqw,15px);
+  font-size:clamp(10px,2.25cqw,19px);
+}
+.campaign-offer {
+  position:absolute;
+  top:48.1%; left:7.5%;
+  display:flex; flex-direction:column;
+  width:85%; height:48.2%;
+  margin:0; padding:2.8% 4%;
+  overflow:visible;
+  background:transparent; border:0; box-shadow:none;
+}
+.campaign-plan { align-self:flex-start; padding:.4cqw 1.1cqw; font-size:clamp(9px,1.9cqw,17px); }
+.campaign-offer-lead { margin:1.2% 0 1.5%; font-size:clamp(12px,2.7cqw,24px); line-height:1.15; }
+.campaign-main { flex:0 0 27%; grid-template-columns:.98fr 1.16fr; padding:1.4% 0; }
+.campaign-main-copy { padding-right:3%; }
+.campaign-main-copy span { font-size:clamp(10px,2.35cqw,21px); line-height:1.2; white-space:nowrap; }
+.campaign-main-copy b { margin-top:4%; padding:.45cqw 1.2cqw; font-size:clamp(8px,1.55cqw,14px); }
+.campaign-zero { gap:.6cqw; }
+.campaign-zero i { padding:.5cqw .7cqw; font-size:clamp(7px,1.35cqw,12px); }
+.campaign-zero strong { font-family:var(--sans); font-size:clamp(53px,13cqw,116px); font-weight:800; line-height:.76; }
+.campaign-zero em { padding-bottom:.5cqw; font-size:clamp(17px,3.4cqw,30px); }
+.campaign-price { flex:0 0 23%; margin-top:1.2%; }
+.campaign-price div { display:flex; align-items:flex-end; justify-content:center; flex-wrap:wrap; padding:.5% 2% 2%; }
+.campaign-price span { flex-basis:100%; margin:0; font-size:clamp(7px,1.5cqw,13px); }
+.campaign-price strong { font-family:var(--sans); font-size:clamp(28px,6.4cqw,57px); font-weight:800; font-variant-numeric:tabular-nums; }
+.campaign-price small { padding-bottom:.6cqw; font-size:clamp(6px,1.25cqw,11px); }
+.campaign-total { margin:1% 0 0; gap:1.2cqw; font-size:clamp(9px,1.9cqw,17px); }
+.campaign-rule { margin:1% 0 0; gap:1cqw; font-size:clamp(7px,1.35cqw,12px); }
+.campaign-rule b { padding:.4cqw 1.5cqw .4cqw 1cqw; }
+.campaign-notes { margin:.9% 0 0; font-size:clamp(5px,.95cqw,8.5px); line-height:1.22; }
+@media(max-width:520px) {
+  .newyear .wrap { width:calc(100% - 16px); }
+  .campaign-card { padding:0; }
+  .campaign-paper { width:76%; margin:0; transform:none; }
+  .campaign-offer { width:85%; padding:2.8% 4%; }
+  .campaign-main { grid-template-columns:.98fr 1.16fr; }
+  .campaign-main-copy { padding-right:3%; }
+  .campaign-main-copy span { font-size:clamp(10px,2.35cqw,21px); letter-spacing:-.035em; }
+  .campaign-main-copy b { margin-top:4%; padding:.45cqw 1.2cqw; font-size:clamp(8px,1.55cqw,14px); }
+  .campaign-zero { gap:.6cqw; }
+  .campaign-zero i { margin:0; padding:.5cqw .7cqw; font-size:clamp(7px,1.35cqw,12px); }
+  .campaign-zero strong { font-size:clamp(53px,13cqw,116px); }
+  .campaign-zero em { padding-bottom:.5cqw; font-size:clamp(17px,3.4cqw,30px); }
+  .campaign-price { grid-template-columns:1.4fr .8fr; }
+  .campaign-price div { padding:.5% 2% 2%; }
+  .campaign-price span { font-size:clamp(7px,1.5cqw,13px); }
+  .campaign-price strong { font-size:clamp(28px,6.4cqw,57px); }
+  .campaign-price small { font-size:clamp(6px,1.25cqw,11px); }
+  .campaign-rule { align-items:center; }
+}
+</style>
+<style>
+/* First view matched to the current Natural Fitness homepage. */
+.homepage-fv { position:relative; overflow:hidden; background:#fff; font-family:"Noto Sans JP",var(--sans); }
+.homepage-fv-film { --film-height:clamp(540px,calc(100svh - 88px),820px); position:relative; height:var(--film-height); overflow:hidden; }
+.homepage-fv-film>.hero-video { position:absolute; inset:0; display:block; width:100%; height:100%; aspect-ratio:auto; border-radius:0; object-fit:cover; object-position:center; }
+.homepage-fv-wash { position:absolute; z-index:1; inset:0; pointer-events:none; background:linear-gradient(180deg,transparent 34%,rgba(20,35,27,.05) 52%,rgba(20,35,27,.42) 84%,rgba(20,35,27,.28) 100%); }
+.homepage-fv-copy { position:absolute; z-index:2; left:5%; bottom:55px; color:#fff; }
+.homepage-fv-eyebrow { margin:0 0 14px; font-size:13px; font-weight:600; letter-spacing:.16em; text-shadow:0 1px 8px #14231b80; }
+.homepage-fv-copy h1 { margin:0; color:#fff; font-family:"Noto Serif JP",var(--serif); font-size:clamp(36px,3.5vw,54px); font-weight:600; line-height:1.62; letter-spacing:.045em; text-shadow:0 2px 14px #14231b70; }
+.homepage-fv-subbrand { margin-top:14px; font-size:11px; font-weight:700; letter-spacing:.15em; opacity:.9; }
+.homepage-fv-intro { display:none; }
+.homepage-fv-film>.hero-video-toggle { z-index:3; top:20px; right:24px; bottom:auto; }
+.homepage-fv-lower { display:flex; align-items:center; justify-content:space-between; gap:30px; padding:55px max(5%,calc((100% - 1160px)/2)) 58px; background:#f0f3ed; }
+.homepage-fv-promises { display:flex; flex:1; gap:16px; max-width:520px; }
+.homepage-fv-promise { position:relative; display:flex; align-items:center; justify-content:center; width:31%; aspect-ratio:1; padding:12px; color:#a05c37; font-size:12px; font-weight:700; line-height:1.75; text-align:center; }
+.homepage-fv-laurel { position:absolute; z-index:0; inset:0; width:100%; height:100%; background:var(--laurel-image) center/contain no-repeat; opacity:.43; }
+.homepage-fv-promise span { position:relative; z-index:1; }
+.homepage-fv-promise strong { font-size:17px; }
+.homepage-fv-trial { position:relative; width:40%; min-width:350px; max-width:480px; padding:32px 20px 20px; border:1px solid #c5c9c2; background:#ffffffed; text-align:center; }
+.homepage-fv-trial-label { position:absolute; top:-21px; left:12%; width:76%; padding:8px 10px; border-radius:30px; color:#fff; background:linear-gradient(100deg,#d8b15c,#c8b27b); font-size:21px; font-weight:700; letter-spacing:.16em; }
+.homepage-fv-trial p { color:#566058; font-size:13px; line-height:1.9; }
+.homepage-fv-trial a { display:inline-flex; align-items:center; gap:25px; margin-top:14px; padding-bottom:5px; border-bottom:1px solid #95ad9b; color:#3d5547; font-size:13px; font-weight:700; text-decoration:none; }
+.homepage-fv-sticky { display:none; }
+@media(max-width:700px) {
+  .homepage-fv { min-height:100svh; background:#fff; }
+  .homepage-fv-film { height:100svh; min-height:650px; overflow:hidden; background:#e8ebe6; }
+  .homepage-fv-film::after { content:""; position:absolute; z-index:4; left:-5%; bottom:-1px; width:110%; height:43px; border-radius:50% 50% 0 0 / 100% 100% 0 0; background:#fff; pointer-events:none; }
+  .homepage-fv-copy { position:absolute; z-index:3; left:24px; right:20px; bottom:112px; padding:0; color:#fff; }
+  .homepage-fv-eyebrow { margin-bottom:13px; color:#fff; font-size:10px; letter-spacing:.08em; text-shadow:0 1px 8px #14231baa; }
+  .homepage-fv-copy h1 { color:#fff; font-size:clamp(27px,7.3vw,38px); line-height:1.62; letter-spacing:.055em; text-shadow:0 2px 14px #14231bbb; white-space:nowrap; }
+  .homepage-fv-subbrand { margin-top:10px; color:#fff; font-size:8px; letter-spacing:.09em; opacity:.95; text-shadow:0 1px 8px #14231baa; }
+  .homepage-fv-intro { display:none; }
+  .homepage-fv-film>.hero-video { position:absolute; inset:0; width:100%; height:100%; margin:0; object-position:center 42%; mask-image:none; -webkit-mask-image:none; }
+  .homepage-fv-wash { display:block; z-index:2; background:linear-gradient(180deg,transparent 38%,rgba(20,35,27,.05) 55%,rgba(20,35,27,.52) 82%,rgba(20,35,27,.4) 100%); }
+  .homepage-fv-film>.hero-video-toggle { z-index:5; top:18px; right:14px; bottom:auto; }
+  .homepage-fv-lower { display:none; }
+  .homepage-fv-sticky { position:fixed; z-index:20; left:7%; bottom:max(14px,env(safe-area-inset-bottom)); display:flex; width:86%; height:58px; align-items:center; justify-content:center; gap:12px; border:1px solid #5f826a; border-radius:40px; background:#8db399; box-shadow:0 3px 10px #243b3340; color:#fff; font-size:16px; font-weight:700; letter-spacing:.04em; text-decoration:none; }
+  .homepage-fv-sticky small { padding:5px 9px; border-radius:20px; background:#fff; color:#71957e; font-size:10px; }
+  .homepage-fv-sticky span { margin-left:4px; font-size:21px; font-weight:400; }
+}
+</style>
+<style id="trial-faithful-overrides">
+.about-lead + .about-feature{margin-top:clamp(64px,8vw,96px)}
+.about-visual{min-height:clamp(285px,40vw,470px);margin-top:clamp(28px,4vw,48px)}
+.about-visual::before{width:73%;height:auto;aspect-ratio:1.52;left:15px;right:auto;top:15px;bottom:auto}
+.about-visual img{width:73%}
+.about-feature.reverse .about-visual::before{left:auto;right:15px}
+.trial{padding:74px 0 88px;background:#edf2e9;color:#244535}
+.trial-wrap{width:min(100% - 40px,560px)}
+.trial header{margin-bottom:30px;text-align:center}
+.trial header .date{margin-bottom:7px;color:#8ca18f;font-size:11px;font-weight:800;letter-spacing:.2em}
+.trial header h2{color:#244535;font-family:var(--serif);font-size:clamp(30px,6vw,42px);letter-spacing:.055em}
+.trial-list{display:block;width:100%;margin:auto;overflow:hidden;background:#fff;box-shadow:0 10px 34px #60452613}
+.trial-list article{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 39%;align-items:center;gap:22px;min-height:220px;padding:34px 30px 55px;background:#fff}
+.trial-list article:not(:last-child)::after{content:"";position:absolute;z-index:2;right:0;bottom:0;left:0;height:34px;background:#cbd9ca;clip-path:polygon(0 0,50% 86%,100% 0,100% 4px,50% 100%,0 4px)}
+.trial-list article:not(:last-child)::before{display:none}
+.trial-copy{position:relative;z-index:4;min-width:0}
+.trial-head{display:flex;align-items:center;gap:11px;margin-bottom:13px}
+.trial-icon{flex:0 0 29px;width:29px;height:29px;color:#a8b5a8}
+.trial-list h3{margin:0;color:#315442;font-family:var(--sans);font-size:21px;line-height:1.35;letter-spacing:.02em}
+.trial-list p{color:#5f665f;font-size:14px;line-height:1.78}
+.trial-list small{display:block;margin-top:11px;color:#99948c;font-size:10.5px;line-height:1.55}
+.trial-list small b{color:#b5684c;font-weight:800}
+.trial-list img{position:relative;z-index:4;width:100%;aspect-ratio:1.22;border-radius:9px;object-fit:cover;object-position:center;box-shadow:none}
+.trial-time{display:inline-flex;align-items:center;margin-left:auto;padding:3px 8px;border-radius:2px;color:#fff;background:#a8b5a8;font:700 11px/1.35 var(--sans);letter-spacing:.08em;white-space:nowrap}
+.trial-break{display:none}
+@media(max-width:740px){
+  .about-visual{min-height:290px;margin-top:26px}
+  .about-visual::before{width:85%;height:auto;aspect-ratio:1.35;left:15px;right:auto;top:15px;bottom:auto}
+  .about-visual img{width:85%}
+  .about-feature.reverse .about-visual::before{left:auto;right:15px}
+  .trial{padding:52px 0 66px}
+  .trial-wrap{width:calc(100% - 36px)}
+  .trial header{margin-bottom:24px}
+  .trial header h2{font-size:31px}
+  .trial-list article{grid-template-columns:minmax(0,1fr) 34%;gap:12px;min-height:190px;padding:28px 20px 49px 24px}
+  .trial-list h3{font-size:17.5px;letter-spacing:0;white-space:normal;word-break:keep-all;overflow-wrap:normal}
+  .trial-list p{font-size:13px;line-height:1.72}
+  .trial-list small{font-size:9.5px}
+  .trial-list img{aspect-ratio:1.15;border-radius:8px}
+  .trial-icon{flex-basis:27px;width:27px;height:27px}
+  .trial-head{gap:8px;margin-bottom:10px}
+  .trial-time{flex:0 0 auto;margin-left:2px;padding:2px 5px;font-size:8.5px}
+  .trial-break{display:block}
+}
+@media(max-width:359px){
+  .trial-wrap{width:calc(100% - 24px)}
+  .trial-list article{grid-template-columns:minmax(0,1fr) 37%;padding-right:14px;padding-left:18px}
+  .trial-list h3{font-size:17px}
+}
+
+/* Official-site header */
+.site-header{position:relative;z-index:50;border-bottom:1px solid #edf0eb;background:#fff;color:#254b39;font-family:var(--sans)}
+.site-header-inner{display:flex;width:min(100% - 64px,1240px);height:76px;margin:auto;align-items:center;justify-content:space-between;gap:40px}
+.site-wordmark{display:flex;flex-direction:column;color:#254b39;text-decoration:none}
+.site-wordmark small{margin-bottom:4px;font-size:9px;font-weight:600;letter-spacing:.08em}
+.site-wordmark strong{font-family:var(--serif);font-size:21px;font-weight:500;line-height:1;letter-spacing:.08em}
+.site-nav{display:flex;align-items:center;gap:clamp(22px,2.7vw,42px)}
+.site-nav a{display:flex;flex-direction:column;align-items:center;color:#254b39;font-family:var(--serif);font-size:12px;letter-spacing:.16em;text-decoration:none}
+.site-nav a small{margin-top:4px;color:#96a69b;font-family:var(--sans);font-size:8px;letter-spacing:.06em}
+.site-menu-toggle,.site-mobile-nav{display:none}
+
+/* Access guide */
+.store-guide{padding:clamp(82px,10vw,130px) 0;background:#f2f4ee;color:#254b39}
+.section-title{text-align:center}
+.section-title .en{display:block;margin-bottom:10px;color:#a5643e;font-family:var(--serif);font-size:12px;font-weight:700;letter-spacing:.25em}
+.section-title h2{margin:0;color:#254b39;font-family:var(--serif);font-size:clamp(30px,4vw,46px);font-weight:600;letter-spacing:.06em}
+.section-title p{margin:18px auto 0;color:#66736b;font-size:14px;line-height:2}
+.store-guide-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:54px}
+.guide-card{overflow:hidden;background:#fff;box-shadow:0 14px 42px rgba(35,69,52,.08)}
+.guide-photo{position:relative;height:300px;overflow:hidden;background:#e4e8e1}
+.guide-photo img{width:100%;height:100%;object-fit:cover}
+.guide-label{position:absolute;left:22px;bottom:20px;padding:8px 15px;background:#fff;color:#254b39;font-size:11px;font-weight:800;letter-spacing:.14em}
+.parking-visual{display:flex;height:300px;align-items:center;justify-content:center;background:linear-gradient(135deg,#dfe9df,#f8f6ee);text-align:center}
+.parking-visual div{color:#254b39}
+.parking-eyebrow{display:block;margin-bottom:12px;color:#a5643e!important;font-size:12px!important;font-weight:800;letter-spacing:.18em!important}
+.parking-visual strong{display:block;font-family:var(--serif);font-size:25px;letter-spacing:.06em}
+.parking-visual span{display:block;margin-top:8px;color:#7b897f;font-size:12px;letter-spacing:.1em}
+.guide-body{padding:30px 32px 34px}
+.guide-body h3{margin:0 0 18px;color:#254b39;font-family:var(--serif);font-size:24px;letter-spacing:.05em}
+.guide-data{margin:0;color:#58675e;font-size:14px;line-height:2}
+.guide-data dt{float:left;clear:left;width:74px;color:#9a653f;font-weight:700}
+.guide-data dd{margin-left:74px}
+.guide-link{display:inline-flex;align-items:center;gap:16px;margin-top:22px;padding-bottom:4px;border-bottom:1px solid #72907d;color:#315843;font-size:12px;font-weight:700;text-decoration:none}
+.guide-map{height:210px;margin:25px -32px -34px;overflow:hidden;border-top:1px solid #e5e9e3;background:#e8ece6}
+.guide-map iframe{display:block;width:100%;height:100%;border:0;filter:saturate(.72) contrast(.96)}
+
+/* FAQ */
+.lp-faq{padding:clamp(82px,10vw,130px) 0;background:#fff;color:#254b39}
+.faq-list{width:min(100%,840px);margin:54px auto 0;border-top:1px solid #d8dfd9}
+.faq-item{margin-top:0;border-top:0;border-right:0;border-bottom:1px solid #d8dfd9;border-left:0}
+.faq-item summary{display:grid;grid-template-columns:42px 1fr 28px;align-items:center;gap:16px;padding:25px 8px;cursor:pointer;list-style:none;color:#254b39;font-family:var(--serif);font-size:17px;font-weight:600;line-height:1.6}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:none}
+.faq-q{color:#a5643e;font-family:var(--serif);font-size:20px}
+.faq-plus{position:relative;width:22px;height:22px}
+.faq-plus::before,.faq-plus::after{content:"";position:absolute;top:10px;left:4px;width:14px;height:1px;background:#52705f;transition:.25s}
+.faq-plus::after{transform:rotate(90deg)}
+.faq-item[open] .faq-plus::after{transform:rotate(0)}
+.faq-answer{display:grid;grid-template-columns:42px 1fr;gap:16px;padding:0 48px 26px 8px;color:#66736b;font-size:14px;line-height:2}
+.faq-answer::before{content:"A";color:#7fa08b;font-family:var(--serif);font-size:20px}
+
+@media(max-width:740px){
+  .site-header-inner{width:calc(100% - 36px);height:66px}
+  .site-wordmark small{font-size:8px}
+  .site-wordmark strong{font-size:16px}
+  .site-nav{display:none}
+  .site-menu-toggle{display:flex;width:44px;height:48px;align-items:center;justify-content:center;flex-direction:column;gap:5px;border:0;background:transparent;color:#72957e;font:600 7px/1 var(--sans);letter-spacing:.15em}
+  .site-menu-toggle i{display:block;width:27px;height:1px;background:#72957e;transition:.25s}
+  .site-menu-toggle span{margin-top:2px}
+  .site-mobile-nav{position:absolute;top:66px;right:0;left:0;display:none;padding:10px 20px 20px;border-top:1px solid #edf0eb;background:#fff;box-shadow:0 12px 22px rgba(25,50,38,.08)}
+  .site-mobile-nav.is-open{display:grid;grid-template-columns:1fr 1fr}
+  .site-mobile-nav a{padding:14px 10px;border-bottom:1px solid #edf0eb;color:#254b39;font-family:var(--serif);font-size:12px;letter-spacing:.12em;text-align:center;text-decoration:none}
+  .homepage-fv-film{height:calc(100svh - 66px);min-height:584px}
+  .store-guide,.lp-faq{padding:72px 0}
+  .section-title h2{font-size:30px}
+  .section-title p{font-size:13px}
+  .store-guide-grid{grid-template-columns:1fr;gap:22px;margin-top:38px}
+  .guide-photo,.parking-visual{height:225px}
+  .parking-visual strong{font-size:20px}
+  .guide-body{padding:25px 24px 29px}
+  .guide-body h3{font-size:21px}
+  .guide-data{font-size:13px}
+  .guide-map{height:190px;margin:22px -24px -29px}
+  .faq-list{margin-top:38px}
+  .faq-item summary{grid-template-columns:34px 1fr 24px;gap:9px;padding:21px 2px;font-size:15px}
+  .faq-answer{grid-template-columns:34px 1fr;gap:9px;padding:0 28px 22px 2px;font-size:13px}
+}
+
+/* New Year campaign color system */
+:root{
+  --ink:#183665;
+  --body:#544b3f;
+  --paper:#fffaf0;
+  --green:#183665;
+  --gold:#d5a91e;
+  --line:#e3cf8c;
+  --campaign-navy:#183665;
+  --campaign-red:#c9362c;
+  --campaign-gold:#d8ad20;
+  --campaign-orange:#e97c1b;
+  --campaign-cream:#fffaf0;
+  --campaign-paper:#f7edcf;
+  --campaign-green:#215a45;
+}
+body{color:var(--campaign-navy);background:var(--campaign-cream)}
+a:focus-visible,summary:focus-visible{outline-color:var(--campaign-red)}
+
+/* Header / first view */
+.site-header{border-bottom-color:#ead89a;background:#fffaf0;color:var(--campaign-navy)}
+.site-wordmark,.site-nav a{color:var(--campaign-navy)}
+.site-wordmark small,.site-nav a small{color:#9c7422}
+.site-nav a:last-child{border-color:var(--campaign-red);color:var(--campaign-red)}
+.site-menu-toggle{color:var(--campaign-navy)}
+.site-menu-toggle i{background:var(--campaign-navy)}
+.site-mobile-nav{border-top-color:#ead89a;background:#fffaf0;box-shadow:0 12px 22px #6e52192b}
+.site-mobile-nav a{border-bottom-color:#ead89a;color:var(--campaign-navy)}
+.homepage-fv-wash{background:linear-gradient(180deg,transparent 34%,rgba(24,54,101,.04) 52%,rgba(24,54,101,.48) 84%,rgba(24,54,101,.34) 100%)}
+.homepage-fv-lower{background:linear-gradient(120deg,#fffaf0,#f5e9bd)}
+.homepage-fv-promise{color:var(--campaign-red)}
+.homepage-fv-trial{border-color:#d7b746;background:#fffdf5f2;box-shadow:0 12px 30px #7d5d1721}
+.homepage-fv-trial-label{background:linear-gradient(100deg,#d39d16,#efc94d);color:var(--campaign-navy)}
+.homepage-fv-trial p{color:#5b5143}
+.homepage-fv-trial a{border-bottom-color:var(--campaign-red);color:var(--campaign-red)}
+.homepage-fv-sticky,.action{border-color:#9e261f;background:var(--campaign-red);color:#fff;box-shadow:0 4px 13px #761f1d38}
+.homepage-fv-sticky small{background:#fff8df;color:var(--campaign-red)}
+.homepage-fv-sticky:hover,.action:hover{background:#aa2a22}
+
+/* Worries / message */
+.concerns{color:var(--campaign-navy);background:#deded9}
+.concerns-script{color:#c8c8c2}
+.concerns-photo::after{background:#5c627018}
+.concerns-list{border-color:#c9a127;background:#fffdf7;box-shadow:0 8px 22px #76571724}
+.concerns-list li::before{border-color:var(--campaign-navy)}
+.concerns-list li::after{border-color:var(--campaign-red)}
+.concerns-bubbles li{border-color:#d2b24c;background:#fffaf0;color:var(--campaign-navy)}
+.concerns-message{color:var(--campaign-navy);background:linear-gradient(145deg,#eee3bf 0%,#f6edcf 58%,#eadba8 100%)}
+.concerns-message::before{border-color:#b9972b3b;box-shadow:0 0 0 28px #b9972b10,0 0 0 56px #b9972b09}
+.concerns-outro strong{color:var(--campaign-red)}
+.concerns-rule{display:none}
+
+/* Three points */
+.fitness-points{color:var(--campaign-navy);background:#f3e8c6}
+.fitness-points-panel{border-bottom-color:var(--campaign-red);background:repeating-linear-gradient(-47deg,#fffdf6 0 3px,#faf2d9 3px 6px)}
+.fitness-points-script{color:#dfcf98}
+.fitness-points-highlight{background:linear-gradient(transparent 44%,#efc94d 44%)}
+.fitness-point{border-color:#d1ab36;background:#fffdf8;box-shadow:0 8px 20px #7657171f}
+.fitness-point-ribbon{color:#fff;background:var(--campaign-red)}
+.fitness-point h3{border-top-color:#d1ab36;color:var(--campaign-navy)}
+.fitness-point>p{color:#5a5146}
+
+/* About */
+.about{background:#fffaf0}
+.about-word,.about-ghost{color:#f0dfaa}
+.about-lead h2,.about-feature h3{color:var(--campaign-navy)}
+.about-feature-copy p{color:#5a5146}
+.about-feature.private{--about-block:#d8ad20;--ribbon-a:#d8ad20;--ribbon-b:#e97c1b;--ribbon-c:#c9362c}
+.about-feature.personal{--about-block:#183665;--ribbon-a:#d8ad20;--ribbon-b:#c9362c;--ribbon-c:#183665}
+.about-feature.weekly{--about-block:#c9362c;--ribbon-a:#e97c1b;--ribbon-b:#c9362c;--ribbon-c:#183665}
+
+/* Trial flow */
+.trial{color:var(--campaign-navy);background:#f1e3b5}
+.trial header .date{color:var(--campaign-red)}
+.trial header h2{color:var(--campaign-navy)}
+.trial-list{background:#fffaf0;box-shadow:0 12px 36px #72521624}
+.trial-list article{background:#fffdf8}
+.trial-list article:not(:last-child)::after{background:#e2c96f}
+.trial-icon{color:var(--campaign-gold)}
+.trial-list h3{color:var(--campaign-navy)}
+.trial-list p{color:#5a5146}
+.trial-list small b{color:var(--campaign-red)}
+.trial-time{background:var(--campaign-red)}
+
+/* Store / parking */
+.store-guide{color:var(--campaign-navy);background:linear-gradient(135deg,#f2e4b7 0%,#fff7df 52%,#eed999 100%)}
+.section-title .en{color:var(--campaign-red)}
+.section-title h2,.guide-body h3{color:var(--campaign-navy)}
+.section-title p,.guide-data{color:#5c5347}
+.guide-card{border:1px solid #dfc469;background:#fffdf7;box-shadow:0 14px 42px #71521421}
+.guide-label{background:var(--campaign-navy);color:#fff7dc}
+.parking-visual{background:linear-gradient(135deg,#f4d96d,#fff5ce)}
+.parking-visual div{color:var(--campaign-navy)}
+.parking-eyebrow{color:var(--campaign-red)!important}
+.parking-visual span{color:#7f6321}
+.guide-data dt{color:var(--campaign-red)}
+.guide-link{border-bottom-color:var(--campaign-red);color:var(--campaign-red)}
+.guide-map{border-top-color:#dfc469;background:#f4e8bf}
+
+/* FAQ / closing / footer */
+.lp-faq{color:var(--campaign-navy);background:#fffaf0}
+.faq-list{border-top-color:#dfc469}
+.faq-item{border-bottom-color:#dfc469}
+.faq-item summary{color:var(--campaign-navy)}
+.faq-q{color:var(--campaign-red)}
+.faq-plus::before,.faq-plus::after{background:var(--campaign-gold)}
+.faq-answer{color:#5c5347}
+.faq-answer::before{color:var(--campaign-gold)}
+.newyear{background:#fff6d9}
+.closing{background:var(--campaign-navy);color:#fff7dc}
+.closing h2{color:#f2cb4e}
+.closing p{color:#fff7dc}
+footer{background:#10284b;color:#fff7dc}
+footer .address{color:#f4e7bd}
+
+/* Footer: homepage-style layout in the New Year LP palette */
+.lp-footer{padding:64px 0 34px;background:#10284b;color:#fffaf0}
+.lp-footer .footer-grid{display:grid;width:min(1120px,89%);margin:0 auto;grid-template-columns:1.15fr 1fr .9fr;gap:clamp(28px,4vw,64px);align-items:start}
+.footer-brand{display:inline-flex;flex-direction:column;text-decoration:none;color:#fffaf0;line-height:1.3}
+.footer-brand strong{font-family:var(--serif);font-size:23px;font-weight:600;letter-spacing:.09em}
+.footer-brand small{margin-top:6px;color:#e5c66b;font-size:10px;letter-spacing:.12em}
+.footer-description{max-width:340px;margin-top:20px;color:#e7dec4;font-size:13px;line-height:1.9}
+.footer-info{display:grid;gap:17px;margin:0;color:#f1e9d5;font-size:13px;line-height:1.8}
+.footer-info dt{color:#e5c66b;font-size:10px;font-weight:700;letter-spacing:.18em}
+.footer-info dd{margin:3px 0 0}
+.footer-info a{color:inherit;text-decoration:none}
+.footer-tel{font-family:var(--serif);font-size:19px;letter-spacing:.04em}
+.lp-footer .footer-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 15px;align-items:start;font-size:13px;font-weight:500;color:#f1e9d5}
+.footer-nav a,.footer-nav a:last-child{padding:0;border:0;border-radius:0;white-space:normal;text-decoration:none}
+.footer-nav a:hover,.footer-info a:hover{color:#f2cb4e;text-decoration:underline}
+.lp-footer .footer-cta{width:100%;min-height:48px;margin-top:26px;padding:12px 18px;font-size:13px;letter-spacing:.02em}
+.footer-copyright{width:min(1120px,89%);margin:42px auto 0;padding-top:20px;border-top:1px solid #e5c66b40;color:#d8cda9;font-size:10px;letter-spacing:.035em}
+@media(max-width:740px){
+  .lp-footer{padding:46px 0 105px}
+  .lp-footer .footer-grid{grid-template-columns:1fr;gap:30px;width:calc(100% - 40px)}
+  .footer-brand strong{font-size:23px}
+  .footer-description{max-width:none;margin-top:15px}
+  .footer-info{gap:14px}
+  .lp-footer .footer-nav{gap:13px 14px}
+  .lp-footer .footer-cta{margin-top:22px;max-width:330px}
+  .footer-copyright{width:calc(100% - 40px);margin-top:30px;padding-top:17px}
+}
+
+@media(max-width:740px){
+  .homepage-fv-wash{background:linear-gradient(180deg,transparent 38%,rgba(24,54,101,.07) 55%,rgba(24,54,101,.58) 82%,rgba(24,54,101,.46) 100%)}
+  .homepage-fv-film::after{background:#fffaf0}
+}
+
+/* Section bridges inspired by editorial LP transitions */
+.section-bridge{--bridge-from:#fffaf0;--bridge-to:#fffaf0;position:relative;z-index:4;height:clamp(42px,6vw,78px);margin:-1px 0;overflow:hidden;background:var(--bridge-from);pointer-events:none}
+.section-bridge::before,.section-bridge::after{content:"";position:absolute;inset:0;background:var(--bridge-to)}
+.section-bridge--fan::before{left:-8%;right:-8%;clip-path:polygon(0 100%,8% 36%,18% 78%,28% 25%,39% 72%,50% 12%,61% 72%,72% 25%,82% 78%,92% 36%,100% 100%)}
+.section-bridge--fan::after{display:none}
+.section-bridge--chevron::before{clip-path:polygon(0 0,50% 78%,100% 0,100% 100%,0 100%)}
+.section-bridge--chevron::after{display:none}
+.section-bridge--medallion::before{inset:-80% 18% 0;border-radius:0 0 50% 50%}
+.section-bridge--medallion::after{inset:auto 0 0;height:28%;clip-path:polygon(0 100%,0 55%,38% 55%,50% 0,62% 55%,100% 55%,100% 100%)}
+.section-bridge--diagonal::before{clip-path:polygon(0 58%,100% 0,100% 100%,0 100%)}
+.section-bridge--diagonal::after{display:none}
+.section-bridge--ribbon::before{inset:18% -3% 0;transform:rotate(-2deg);clip-path:polygon(0 0,47% 0,50% 52%,53% 0,100% 0,100% 100%,0 100%)}
+.section-bridge--ribbon::after{display:none}
+.section-bridge--wave::before{inset:-85% -10% 0;border-radius:0 0 50% 50%}
+.section-bridge--wave::after{inset:auto -10% -78%;height:110%;border-radius:50% 50% 0 0;background:var(--bridge-to)}
+.bridge-to-gift{--bridge-from:#fffaf0;--bridge-to:#fff6d9}
+.bridge-to-concerns{--bridge-from:#fff6d9;--bridge-to:#deded9}
+.bridge-to-message{--bridge-from:#deded9;--bridge-to:#eee3bf}
+.bridge-to-points{--bridge-from:#eadba8;--bridge-to:#f3e8c6}
+.bridge-to-points.section-bridge{background:var(--bridge-to)}
+.bridge-to-points.section-bridge::before{inset:0;background:var(--bridge-from);clip-path:polygon(0 0,100% 0,50% 100%)}
+.bridge-to-points.section-bridge::after{display:none}
+.bridge-to-trial{--bridge-from:#f3e8c6;--bridge-to:#f1e3b5}
+.bridge-to-about{--bridge-from:#f1e3b5;--bridge-to:#fffaf0}
+.bridge-to-access{--bridge-from:#fffaf0;--bridge-to:#f2e4b7}
+.bridge-to-faq{--bridge-from:#eed999;--bridge-to:#fffaf0}
+.bridge-to-closing{--bridge-from:#fffaf0;--bridge-to:#183665}
+@media(max-width:740px){
+  .section-bridge{height:48px}
+  .section-bridge--medallion::before{inset:-72% 12% 0}
+}
+/* Seamless transitions for the three upper LP section boundaries */
+.homepage-fv{background:#fff6d9}
+.homepage-fv-lower{background:linear-gradient(180deg,#fffaf0,#fff6d9)}
+.bridge-to-gift.section-bridge{display:none}
+.newyear{padding-top:clamp(24px,4vw,48px)}
+.bridge-to-concerns.section-bridge{height:clamp(28px,4vw,48px);margin:-1px 0 0;background:#deded9}
+.bridge-to-concerns.section-bridge::before{background:#fff6d9;clip-path:polygon(0 0,100% 0,50% 100%)}
+.concerns-message{background:linear-gradient(180deg,#eee3bf 0%,#f6edcf 58%,#eadba8 100%)}
+.bridge-to-points.section-bridge{display:none}
+.fitness-points{position:relative}
+.fitness-points::before{content:"";position:absolute;z-index:2;top:-1px;left:0;width:100%;height:clamp(28px,4vw,48px);background:#eadba8;clip-path:polygon(0 0,100% 0,50% 100%);pointer-events:none}
+@media(max-width:767px){
+  .homepage-fv{min-height:0}
+  .homepage-fv-film::after{background:#fff6d9}
+  .newyear{padding:18px 0 42px}
+  .concerns-heading{padding-top:44px}
+}
+</style>
+<meta name="description" content="岡崎市本町通の完全個室パーソナルジム。初回体験約60分0円、新春スタートアップキャンペーン。空き枠をオンラインで確認できます。">
+<meta name="robots" content="noindex,follow">
+</head>
+<body id="top">
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-wordmark" href="#top" aria-label="Natural Fitness トップへ">
+      <small>岡崎市の完全個室パーソナルジム</small>
+      <strong>NATURAL FITNESS</strong>
+    </a>
+    <nav class="site-nav" aria-label="メインメニュー">
+      <a href="#top">TOP<small>トップ</small></a>
+      <a href="#about">ABOUT<small>当店について</small></a>
+      <a href="#gift">PRICE<small>料金</small></a>
+      <a href="#voices">VOICE<small>お客様の声</small></a>
+      <a href="#trainer">TRAINER<small>トレーナー</small></a>
+      <a href="https://natural-fitness-gym.jp/reserve">RESERVE<small>体験予約</small></a>
+    </nav>
+    <button class="site-menu-toggle" type="button" aria-expanded="false" aria-controls="site-mobile-nav" aria-label="メニューを開く"><i></i><i></i><i></i><span>MENU</span></button>
+  </div>
+  <nav class="site-mobile-nav" id="site-mobile-nav" aria-label="スマートフォンメニュー">
+    <a href="#top">TOP</a><a href="#about">ABOUT</a><a href="#gift">PRICE</a><a href="#voices">VOICE</a><a href="#trainer">TRAINER</a><a href="https://natural-fitness-gym.jp/reserve">RESERVE</a>
+  </nav>
+</header>
+<main>
+  <section class="homepage-fv" aria-labelledby="main-heading">
+    <div class="homepage-fv-film">
+      <div class="homepage-fv-copy">
+        <p class="homepage-fv-eyebrow">岡崎市の完全個室パーソナルジム</p>
+        <h1 id="main-heading">あなたの身体に<br>合った、変わり方を。</h1>
+        <p class="hero-free"><strong>初回体験 0円</strong><span>約60分・無理な勧誘なし</span></p><p class="homepage-fv-subbrand">NATURAL FITNESS / ナチュラルフィットネス</p>
+        <p class="homepage-fv-intro">姿勢や身体の使い方を確認して、<br>あなたに合ったトレーニングをご提案します。</p>
+      </div>
+      <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="/newyear-assets/hero-poster.webp" aria-label="Natural Fitnessのマンツーマントレーニング風景">
+        <source src="/newyear-assets/hero-mobile.mp4" type="video/mp4" media="(max-width:700px)">
+        <source src="/newyear-assets/hero-desktop.mp4" type="video/mp4" media="(min-width:701px)">
+      </video>
+      <div class="homepage-fv-wash" aria-hidden="true"></div>
+      <button class="hero-video-toggle" type="button" aria-label="動画を一時停止">Ⅱ</button>
+    </div>
+    <div class="homepage-fv-lower">
+      <div class="homepage-fv-promises" aria-label="Natural Fitnessの特徴" style="--laurel-image:url('/newyear-assets/laurel.webp')">
+        <div class="homepage-fv-promise"><span class="homepage-fv-laurel" aria-hidden="true"></span><span>一人ひとりに合う<br><strong>マンツーマン<br>トレーニング</strong></span></div>
+        <div class="homepage-fv-promise"><span class="homepage-fv-laurel" aria-hidden="true"></span><span>人目を気にせず<br><strong>完全個室</strong><br>で身体づくり</span></div>
+        <div class="homepage-fv-promise"><span class="homepage-fv-laurel" aria-hidden="true"></span><span>まずは気軽に<br><strong>入会金<br>0円</strong></span></div>
+      </div>
+      <aside class="homepage-fv-trial">
+        <div class="homepage-fv-trial-label">初 回 体 験 0 円</div>
+        <p>カウンセリング・姿勢チェック・体験トレーニング。<br>約60分で、あなたに合う方法を一緒に探します。<br>体験だけでもOK。無理な勧誘はありません。</p>
+        <a href="https://natural-fitness-gym.jp/reserve">無料体験の空き枠を見る <span aria-hidden="true">→</span></a>
+      </aside>
+    </div>
+    <a class="homepage-fv-sticky" href="https://natural-fitness-gym.jp/reserve"><small>体験0円</small>無料体験の空き枠を見る <span aria-hidden="true">→</span></a>
+  </section>
+  <section class="concerns" id="concerns" aria-labelledby="concerns-heading">
+    <div class="concerns-panel">
+      <header class="concerns-heading">
+        <span class="concerns-script" aria-hidden="true">Worries</span>
+        <p>仕事や家のことを優先しがちな毎日に</p>
+        <h2 id="concerns-heading">運動を始めたいけれど、<br>こんなお悩みありませんか？</h2>
+      </header>
+      <figure class="concerns-photo"><img src="/newyear-assets/concerns-photo.webp" alt="テーブルで手帳を見ながら、運動を始めるタイミングを考える女性" loading="lazy"></figure>
+      <ul class="concerns-list">
+        <li>仕事や家事で運動の時間が取れない</li>
+        <li>家で運動しても三日坊主になる</li>
+        <li>ジムで何から始めるか分からない</li>
+        <li>きつい食事制限は続きそうにない</li>
+        <li>体力に自信がなく、ついていけるか不安</li>
+      </ul>
+      <div class="concerns-conversation">
+        <div class="concerns-illustration concerns-woman" aria-hidden="true"></div>
+        <ul class="concerns-bubbles">
+          <li>帰ってきたら、運動はまた明日…</li>
+          <li>ジムって、何から始めればいいの？</li>
+          <li>ハードなメニューだと<br>私には続かないかも…</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <section class="concerns-message" id="message" aria-label="自分のために体を動かす時間を">
+    <div class="concerns-message-inner">
+      <p class="concerns-outro">忙しい毎日の中でも、<br>自分のために体を動かす時間を。<br><strong>まずは週に一度から。</strong></p>
+      <div class="concerns-illustration concerns-ready" aria-hidden="true"></div>
+      <div class="concerns-rule" aria-hidden="true"></div>
+    </div>
+  </section>
+  <section class="fitness-points" id="points" aria-labelledby="fitness-points-heading">
+    <div class="fitness-points-panel">
+      <header class="fitness-points-heading">
+        <span class="fitness-points-script" aria-hidden="true">Point</span>
+        <h2 id="fitness-points-heading">Natural Fitnessが選ばれる<br><span class="fitness-points-highlight">3つのポイント</span></h2>
+      </header>
+      <ol class="fitness-points-list">
+        <li class="fitness-point">
+          <figure class="fitness-point-photo">
+            <img src="/newyear-assets/point-1.webp" alt="Natural Fitnessの明るい待合スペース" loading="lazy">
+            <span class="fitness-point-ribbon" aria-hidden="true">Point<b>1</b></span>
+          </figure>
+          <h3>仕事や家事の予定に合わせて<br>週1回から通える</h3>
+          <p>月4回・1回50分のペース。仕事や家事の予定に合わせて、無理なく運動を習慣にできます。</p>
+        </li>
+        <li class="fitness-point">
+          <figure class="fitness-point-photo">
+            <img src="/newyear-assets/point-2.webp" alt="椅子に座った女性の肩の位置をトレーナーが確認する様子" loading="lazy">
+            <span class="fitness-point-ribbon" aria-hidden="true">Point<b>2</b></span>
+          </figure>
+          <h3>姿勢や動きをチェックして<br>自分に合う運動が分かる</h3>
+          <p>立ち姿や身体の使い方を確認し、今の身体に必要なトレーニングをご提案します。</p>
+        </li>
+        <li class="fitness-point">
+          <figure class="fitness-point-photo">
+            <img src="/newyear-assets/point-3.webp" alt="トレーナーとダンベルのフォームを確認する様子" loading="lazy">
+            <span class="fitness-point-ribbon" aria-hidden="true">Point<b>3</b></span>
+          </figure>
+          <h3>その日の体力に合わせて<br>重さや回数を調整できる</h3>
+          <p>体調や運動経験に合わせて負荷を調整。運動が久しぶりでも、無理のない強度から始められます。</p>
+        </li>
+      </ol>
+    </div>
+  <div class="lp-inline-cta points-cta"><p>初回体験 約60分・0円</p><a class="action" href="https://natural-fitness-gym.jp/reserve" data-placement="points">無料体験の空き枠を見る →</a></div></section>
+  <section class="lp-trainer" id="trainer" aria-labelledby="trainer-heading"><div class="wrap">
+<p class="lp-section-en">TRAINER</p><h2 id="trainer-heading">担当トレーナーのご紹介</h2>
+<div class="trainer-profile"><img loading="lazy" decoding="async" src="/newyear-assets/trainer.webp" alt="トレーナー 渡邉 亮太"><div><h3>渡邉 亮太</h3><p class="trainer-qualification">栄養コンシェルジュ ／ 姿勢改善・ボディメイク</p><p>一人ひとりの姿勢や身体の使い方を確認し、運動が初めての方にも無理のないトレーニングをご提案します。</p></div></div>
+</div></section>
+  <section class="about" id="about" aria-labelledby="about-heading">
+    <div class="wrap">
+      <header class="about-lead">
+        <span class="about-word" aria-hidden="true">ABOUT</span>
+        <h2 id="about-heading">Natural Fitnessって？</h2>
+      </header>
+
+      <article class="about-feature private">
+        <div class="about-feature-copy">
+          <span class="about-ghost" aria-hidden="true">PRIVATE</span>
+          <h3>人目を気にせず運動できる。</h3>
+          <p>予約制のプライベート空間で、周囲の視線を気にせず運動できます。器具の使い方から一つずつご案内するため、ジムが初めての方にも安心です。</p>
+        </div>
+        <div class="about-visual">
+          <img loading="lazy" decoding="async" src="/newyear-assets/about-1.webp" alt="Natural Fitnessの完全個室トレーニングスペース">
+          <div class="about-ribbon" aria-hidden="true">PRIVATE</div>
+        </div>
+      </article>
+
+      <article class="about-feature personal reverse">
+        <div class="about-feature-copy">
+          <span class="about-ghost" aria-hidden="true">PERSONAL</span>
+          <h3>姿勢や動きを見ながら、<br>自分に合う運動が分かる。</h3>
+          <p>器具の使い方やフォームをトレーナーと一緒に確認できるため、自己流になりにくく、運動の基本から学べます。</p>
+        </div>
+        <div class="about-visual">
+          <img loading="lazy" decoding="async" src="/newyear-assets/about-2.webp" alt="女性の姿勢をトレーナーが確認する様子">
+          <div class="about-ribbon" aria-hidden="true">PERSONAL</div>
+        </div>
+      </article>
+
+      <article class="about-feature weekly">
+        <div class="about-feature-copy">
+          <span class="about-ghost" aria-hidden="true">WEEKLY</span>
+          <h3>仕事や家事に合わせて、<br>週1回から無理なく続ける。</h3>
+          <p>完全予約制で、通える曜日や時間を体験時にトレーナーと相談できます。ウェア・シューズも無料レンタルできるので、仕事帰りにも利用しやすい環境です。</p>
+        </div>
+        <div class="about-visual">
+          <img loading="lazy" decoding="async" src="/newyear-assets/about-3.webp" alt="トレーナーとダンベルのフォームを確認する女性">
+          <div class="about-ribbon" aria-hidden="true">WEEKLY</div>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section class="lp-voices" id="voices" aria-labelledby="voice-heading"><div class="wrap">
+<p class="lp-section-en">VOICE</p><h2 id="voice-heading">お客様の声</h2><div class="voice-grid">
+<article><p>40代 女性・会社員</p><blockquote>自己流ダイエットでは変わらなかった体が、トレーナーさんのサポートで楽しく続けられました。</blockquote></article>
+<article><p>50代 女性・主婦</p><blockquote>むくみが取れてスッキリ。周りから「痩せたね」と言われることが増えました。</blockquote></article>
+</div><p class="voice-note">公式ホームページ掲載のお客様の感想です。個人の感想であり、結果には個人差があります。</p></div></section>
+  <section class="store-guide" id="access-guide" aria-labelledby="access-guide-heading">
+    <div class="wrap">
+      <header class="section-title">
+        <span class="en">ACCESS</span>
+        <h2 id="access-guide-heading">店舗・駐車場のご案内</h2>
+        <p>初めての方も迷わずお越しいただけるよう、<br>店舗と提携駐車場をご案内します。</p>
+      </header>
+      <div class="store-guide-grid">
+        <article class="guide-card">
+          <figure class="guide-photo">
+            <img loading="lazy" decoding="async" src="/newyear-assets/exterior.webp" alt="Natural Fitnessが入る鳥居ビルの外観">
+            <figcaption class="guide-label">店舗</figcaption>
+          </figure>
+          <div class="guide-body">
+            <h3>Natural Fitness</h3>
+            <dl class="guide-data">
+              <dt>住所</dt><dd>〒444-0051<br>愛知県岡崎市本町通2丁目3 鳥居ビル1F</dd>
+              <dt>営業時間</dt><dd>11:00〜20:00</dd>
+              <dt>定休日</dt><dd>不定休</dd>
+            </dl>
+            <div class="guide-map">
+              <iframe src="https://www.google.com/maps?q=愛知県岡崎市本町通2丁目3鳥居ビル1F&amp;output=embed" title="Natural Fitnessの地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+            </div>
+          </div>
+        </article>
+        <article class="guide-card">
+          <div class="parking-visual" aria-hidden="true">
+            <div><span class="parking-eyebrow">提携駐車場</span><strong>タカラパーキング</strong><span>PARKING GUIDE</span></div>
+          </div>
+          <div class="guide-body">
+            <h3>提携駐車場をご利用ください</h3>
+            <p class="guide-data">お車でお越しの方は、店舗近くの「タカラパーキング」をご利用いただけます。駐車サービス券をお渡ししますので、来店時に駐車券をご提示ください。</p>
+            <div class="guide-map">
+              <iframe src="https://www.google.com/maps?q=タカラパーキング+岡崎市本町通&amp;output=embed" title="タカラパーキングの地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="lp-faq" id="faq" aria-labelledby="faq-heading">
+    <div class="wrap">
+      <header class="section-title">
+        <span class="en">FAQ</span>
+        <h2 id="faq-heading">よくあるご質問</h2>
+      </header>
+      <div class="faq-list">
+        <details class="faq-item"><summary><span class="faq-q">Q</span><span>運動が苦手・久しぶりでも大丈夫ですか？</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer">はい。運動経験や今の体力に合わせて、無理のない内容から始めます。器具の使い方やフォームも一つずつご案内します。</div></details>
+        <details class="faq-item"><summary><span class="faq-q">Q</span><span>初回体験では何をしますか？</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer">カウンセリング、姿勢・動きの確認、ストレッチ、体験トレーニング、フィードバックまで約60分で行います。</div></details>
+        <details class="faq-item"><summary><span class="faq-q">Q</span><span>服装や持ち物を教えてください。</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer">トレーニングウェアとシューズは無料でレンタルできます。動きやすい服装でお越しいただく場合は、そのまま体験も可能です。</div></details>
+        <details class="faq-item"><summary><span class="faq-q">Q</span><span>体験後に入会を勧められますか？</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer">無理な勧誘は行っていません。体験後にプランをご案内しますが、ご自宅でゆっくり検討していただけます。</div></details>
+        <details class="faq-item"><summary><span class="faq-q">Q</span><span>子ども連れでも通えますか？</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer">完全個室のため、お子さまと一緒にご来店いただけます。ご予約時にお子さま連れであることをお知らせください。</div></details>
+        <details class="faq-item"><summary><span class="faq-q">Q</span><span>駐車場はありますか？</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer">店舗近くのタカラパーキングをご利用ください。来店時に駐車券をご提示いただくと、駐車サービス券をお渡しします。</div></details>
+      </div>
+    </div>
+  </section>
+  <section class="newyear" id="gift" aria-labelledby="gift-heading">
+    <img loading="lazy" decoding="async" class="newyear-backdrop" src="/newyear-assets/campaign-backdrop.webp" alt="" aria-hidden="true">
+    <div class="wrap">
+      <article class="campaign-card">
+        <img loading="lazy" decoding="async" class="campaign-ornament" src="/newyear-assets/campaign-ornament.webp" alt="" aria-hidden="true">
+        <div class="campaign-content">
+          <header class="campaign-paper">
+            <p class="campaign-kicker">期間限定</p>
+            <h2 id="gift-heading">新春スタートアップ<br>キャンペーン！</h2>
+            <p class="campaign-deadline"><strong>1/31まで</strong><span>期間内に初回体験</span></p>
+          </header>
+          <div class="campaign-offer">
+            <span class="campaign-plan">月4回プラン</span>
+            <p class="campaign-offer-lead">月4回の料金で、50分をもう1回</p>
+            <div class="campaign-main">
+              <div class="campaign-main-copy"><span>50分トレーニング<br>追加1回分</span><b>初月限定</b></div>
+              <div class="campaign-zero"><i>1回分<br>まとめて</i><strong>0</strong><em>円</em></div>
+            </div>
+            <div class="campaign-price">
+              <div><span>通常月4回プラン</span><strong>24,000</strong><small>円（税込）</small></div>
+              <div><span>入会金</span><strong>0</strong><small>円</small></div>
+            </div>
+            <p class="campaign-total">初めての月は <strong>全5回</strong></p>
+            
+          </div>
+        </div>
+      </article>
+      <div class="campaign-details">
+        <p class="campaign-condition"><strong>適用条件</strong> 体験日を含む7日以内の新規入会</p>
+        <p>※無料体験は5回に含みません。入会月の会費が日割りの場合は、翌月に特典を適用します。</p>
+        <p>※特典はお一人につき1回。1月31日に体験した方は2月6日までのご入会が対象です。</p>
+        <div class="lp-inline-cta"><p>初回体験 約60分・0円</p><a class="action" href="https://natural-fitness-gym.jp/reserve" data-placement="campaign">無料体験の空き枠を見る →</a><small>体験だけでもOK・無理な勧誘なし</small></div>
+      </div>
+    </div>
+  </section>
+  <section id="trial" class="trial" aria-labelledby="trial-heading">
+    <div class="wrap trial-wrap">
+      <header>
+        <p class="date">FIRST TRIAL</p>
+        <h2 id="trial-heading">初回体験の流れ</h2>
+      </header>
+      <div class="trial-list">
+        <article>
+          <div class="trial-copy">
+            <div class="trial-head">
+              <svg class="trial-icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="7" width="22" height="20" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 4v6M22 4v6M5 12h22M11 17h4v4h-4z" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+              <h3>予約</h3>
+            </div>
+            <p>このサイトから簡単3分予約。ご希望の日時をカレンダーから選択できます。</p>
+          </div>
+          <img loading="lazy" decoding="async" src="/newyear-assets/trial-reserve.webp" alt="スマートフォンから初回体験を予約する女性">
+        </article>
+        <article>
+          <div class="trial-copy">
+            <div class="trial-head">
+              <svg class="trial-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 13h22M7 13v14h18V13M4 8h24l-2 5H6zM11 27v-8h6v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+              <h3>来店・<br class="trial-break">カウンセリング</h3><span class="trial-time">10分</span>
+            </div>
+            <p>受付後にお着替え。目標や運動経験、気になることを丁寧に伺います。</p>
+            <small>※ウェア・シューズは無料レンタル。<br><b>※予約時間の5分前を目安にお越しください。</b></small>
+          </div>
+          <img loading="lazy" decoding="async" src="/newyear-assets/trial-arrive.webp" alt="トレーナーからレンタルウェアとシューズを受け取る女性">
+        </article>
+        <article>
+          <div class="trial-copy">
+            <div class="trial-head">
+              <svg class="trial-icon" viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="10" r="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="22" cy="11" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 24c.8-5 3.3-7 7-7s6.2 2 7 7M18 18c3.7-.4 6.5 1.4 7.5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <h3>ストレッチ</h3><span class="trial-time">10分</span>
+            </div>
+            <p>姿勢や柔軟性、動かしにくい部分を確認しながら、身体をゆっくり整えます。</p>
+          </div>
+          <img loading="lazy" decoding="async" src="/newyear-assets/trial-stretch.webp" alt="トレーナーが女性の姿勢と柔軟性を確認する様子">
+        </article>
+        <article>
+          <div class="trial-copy">
+            <div class="trial-head">
+              <svg class="trial-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 13v6m4-9v12m4-7h10m4-5v12m4-9v6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+              <h3>トレーニング</h3><span class="trial-time">30分</span>
+            </div>
+            <p>今の身体に合う運動を、無理のない重さと回数で体験します。</p>
+          </div>
+          <img loading="lazy" decoding="async" src="/newyear-assets/trial-train.webp" alt="女性がトレーナーとトレーニングを体験する様子">
+        </article>
+        <article>
+          <div class="trial-copy">
+            <div class="trial-head">
+              <svg class="trial-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 6h20v16H14l-6 5v-5H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M11 12h10M11 17h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <h3>フィードバック</h3><span class="trial-time">10分</span>
+            </div>
+            <p>体験を一緒に振り返り、目標に合う通い方をご提案します。無理な勧誘はありません。</p>
+          </div>
+          <img loading="lazy" decoding="async" src="/newyear-assets/trial-feedback.webp" alt="体験後にトレーナーから説明を受ける女性">
+        </article>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="closing" aria-labelledby="cta-heading">
+    <div class="wrap">
+      <h2 id="cta-heading">まずは無料体験から。</h2>
+      <p class="closing-offer">初回体験 約60分・0円<br>新春特典は1/31までの体験が対象</p><p>空いている日時を選び、お名前と<br>電話番号またはメールアドレスを入力してください。</p>
+      <a href="https://natural-fitness-gym.jp/reserve" class="action">無料体験の空き枠を見る</a>
+    </div>
+  </section>
+</main>
+<footer id="access" class="lp-footer">
+  <div class="footer-grid">
+    <div>
+      <a class="footer-brand" href="#top" aria-label="Natural Fitness トップへ"><strong>NATURAL FITNESS</strong><small>岡崎市 完全個室パーソナルジム</small></a>
+      <p class="footer-description">岡崎市本町通の完全個室パーソナルジム。ダイエット・姿勢改善・脚やせ・運動習慣づくりを、マンツーマンで無理なくサポートします。</p>
+    </div>
+    <dl class="footer-info">
+      <div><dt>ADDRESS</dt><dd>〒444-0051<br>愛知県岡崎市本町通2丁目3 鳥居ビル1F</dd></div>
+      <div><dt>OPEN</dt><dd>11:00〜20:00（不定休・完全予約制）</dd></div>
+      <div><dt>TEL</dt><dd><a class="footer-tel" href="tel:09018195050">090-1819-5050</a></dd></div>
+      <div><dt>PARKING</dt><dd>提携駐車場 タカラパーキング<br>（駐車サービス券あり）<br><a href="#access-guide">店舗・駐車場の地図を見る</a></dd></div>
+    </dl>
+    <div>
+      <nav class="footer-nav" aria-label="フッターナビゲーション">
+        <a href="#top">トップ</a><a href="#gift">新春キャンペーン</a>
+        <a href="#points">3つのポイント</a><a href="#trial">初回体験の流れ</a>
+        <a href="#about">当店について</a><a href="#trainer">トレーナー</a><a href="#voices">お客様の声</a><a href="#access-guide">アクセス</a>
+        <a href="#faq">よくあるご質問</a>
+      </nav>
+      <a class="action footer-cta" href="https://natural-fitness-gym.jp/reserve">無料体験の空き枠を見る</a>
+    </div>
+  </div>
+  <p class="footer-copyright">© NATURAL FITNESS — Okazaki Private Personal Gym</p>
+</footer>
+<script src="/newyear-assets/meta-pixel.js"></script>
+<script>
+(() => {
+  const menuButton = document.querySelector('.site-menu-toggle');
+  const mobileMenu = document.querySelector('#site-mobile-nav');
+  if (menuButton && mobileMenu) {
+    menuButton.addEventListener('click', () => {
+      const open = mobileMenu.classList.toggle('is-open');
+      menuButton.setAttribute('aria-expanded', String(open));
+      menuButton.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
+    });
+    mobileMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      mobileMenu.classList.remove('is-open');
+      menuButton.setAttribute('aria-expanded', 'false');
+      menuButton.setAttribute('aria-label', 'メニューを開く');
+    }));
+  }
+
+  const firstView = document.querySelector('.homepage-fv');
+  const newYearCampaign = document.querySelector('#gift');
+  if (firstView && newYearCampaign) firstView.after(newYearCampaign);
+  const pointsSection = document.querySelector('#points');
+  const trialFlow = document.querySelector('#trial');
+  if (pointsSection && trialFlow) pointsSection.after(trialFlow);
+
+  const bridgeSpecs = [
+    [newYearCampaign, 'section-bridge--fan bridge-to-gift'],
+    [document.querySelector('#concerns'), 'section-bridge--diagonal bridge-to-concerns'],
+    [document.querySelector('#message'), 'section-bridge--chevron bridge-to-message'],
+    [pointsSection, 'section-bridge--chevron bridge-to-points'],
+    [trialFlow, 'section-bridge--ribbon bridge-to-trial'],
+    [document.querySelector('#about'), 'section-bridge--chevron bridge-to-about'],
+    [document.querySelector('#access-guide'), 'section-bridge--diagonal bridge-to-access'],
+    [document.querySelector('#faq'), 'section-bridge--wave bridge-to-faq'],
+    [document.querySelector('.closing'), 'section-bridge--chevron bridge-to-closing']
+  ];
+  bridgeSpecs.forEach(([section, classes]) => {
+    if (!section || section.previousElementSibling?.classList.contains('section-bridge')) return;
+    const bridge = document.createElement('div');
+    bridge.className = `section-bridge ${classes}`;
+    bridge.setAttribute('aria-hidden', 'true');
+    section.before(bridge);
+  });
+
+
+  const production = location.hostname === 'natural-fitness-gym.jp' || location.hostname === 'www.natural-fitness-gym.jp';
+  if (production) {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function(){ window.dataLayer.push(arguments); };
+    gtag('js', new Date()); gtag('config','G-MC1E4TKCFG');
+    const tag = document.createElement('script'); tag.async=true; tag.src='https://www.googletagmanager.com/gtag/js?id=G-MC1E4TKCFG'; document.head.append(tag);
+  }
+  const attribution = new URLSearchParams(location.search);
+  document.querySelectorAll('a[href="https://natural-fitness-gym.jp/reserve"]').forEach(a => {
+    const url = new URL(a.href); url.searchParams.set('lp','newyear');
+    for (const key of ['utm_source','utm_medium','utm_campaign','utm_id','utm_content','utm_term','fbclid','gclid']) {
+      if (attribution.has(key)) url.searchParams.set(key,attribution.get(key));
+    }
+    a.href=url.href;
+    const placement = a.dataset.placement || (a.classList.contains('homepage-fv-sticky')?'sticky':a.closest('header')?'header':a.closest('footer')?'footer':a.closest('.closing')?'closing':'hero');
+    a.addEventListener('click',()=> {
+      if (production && window.gtag) gtag('event','reserve_click',{event_category:'reservation',event_label:'newyear_'+placement,cta_id:'newyear_'+placement,lp:'newyear',transport_type:'beacon'});
+      if (production && typeof window.fbq === 'function') window.fbq('trackSingleCustom','1398705862293589','ReserveClick',{placement,lp:'newyear'});
+    });
+  });
+
+  const video = document.querySelector('.hero-video');
+  const button = document.querySelector('.hero-video-toggle');
+  if (!video || !button) return;
+  const update = () => {
+    button.textContent = video.paused ? '▶' : 'Ⅱ';
+    button.setAttribute('aria-label', video.paused ? '動画を再生' : '動画を一時停止');
+  };
+  button.addEventListener('click', () => video.paused ? video.play().catch(() => {}) : video.pause());
+  video.addEventListener('play', update);
+  video.addEventListener('pause', update);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { video.autoplay=false; video.pause(); }
+  update();
+})();
+</script>
+</body>
+</html>

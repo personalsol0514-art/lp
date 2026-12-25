@@ -40,7 +40,8 @@ export function ReserveForm() {
   const [message, setMessage] = useState("");
   const [weekOffset, setWeekOffset] = useState(0);
   const [dayAvailabilities, setDayAvailabilities] = useState<DayAvailability[]>([]);
-  const [slotLoading, setSlotLoading] = useState(false);
+  const [slotLoading, setSlotLoading] = useState(true);
+  const [refreshSlots, setRefreshSlots] = useState(0);
   const [selectedDate, setSelectedDate] = useState("");
   const [selectedSlotStart, setSelectedSlotStart] = useState("");
   const [selectedSlotEnd, setSelectedSlotEnd] = useState("");
@@ -70,7 +71,6 @@ export function ReserveForm() {
 
     async function loadSlotsByWeek() {
       setSlotLoading(true);
-      setMessage("");
       try {
         const responses = await Promise.all(
           weekDates.map(async (dateObj) => {
@@ -146,7 +146,22 @@ export function ReserveForm() {
     return () => {
       cancelled = true;
     };
-  }, [weekDates]);
+  }, [weekDates, refreshSlots]);
+
+  function clearSlot() {
+    selectedSlotStartRef.current = "";
+    setSelectedDate("");
+    setSelectedSlotStart("");
+    setSelectedSlotEnd("");
+  }
+
+  function changeWeek(delta: number) {
+    clearSlot();
+    setActiveDateKey("");
+    setSlotLoading(true);
+    setDayAvailabilities([]);
+    setWeekOffset(prev => Math.max(0, prev + delta));
+  }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -163,7 +178,9 @@ export function ReserveForm() {
       note: String(formData.get("note") ?? ""),
     };
 
-    if (!payload.slotStartIso || !payload.slotEndIso || !payload.selectedDate) {
+    if (slotLoading || !payload.slotStartIso || !payload.slotEndIso || !payload.selectedDate ||
+      payload.selectedDate !== activeDateKey ||
+      !dayAvailabilities.some(day => day.date === activeDateKey && day.slots.some(slot => slot.available && slot.startIso === payload.slotStartIso && slot.endIso === payload.slotEndIso))) {
       setStatus("error");
       setMessage("最初にご希望の日時をお選びください。");
       trackGtagEvent("submit_error", {
@@ -208,8 +225,6 @@ export function ReserveForm() {
       });
 
       const rawBody = await response.text();
-      console.log("reserve API status:", response.status);
-      console.log("reserve API body:", rawBody);
 
       let data: ReserveApiResponse | null = null;
       try {
@@ -219,6 +234,11 @@ export function ReserveForm() {
       }
 
       if (!response.ok) {
+        if (response.status === 409) {
+          clearSlot();
+          setSlotLoading(true);
+          setRefreshSlots(v => v + 1);
+        }
         throw new Error(
           data?.message ??
             "送信に失敗しました。サーバーから不正なレスポンスが返されました。",
@@ -240,9 +260,14 @@ export function ReserveForm() {
           ? crypto.randomUUID()
           : `${Date.now()}`;
       const thanksUrl = new URL("/thanks", window.location.origin);
+      const attribution = new URLSearchParams(window.location.search);
+      for (const key of ["lp", "utm_source", "utm_medium", "utm_campaign", "utm_id", "utm_content", "utm_term", "fbclid", "gclid"]) {
+        if (attribution.has(key)) thanksUrl.searchParams.set(key, attribution.get(key)!);
+      }
       thanksUrl.searchParams.set("reservation_complete", "1");
       thanksUrl.searchParams.set("event_id", reservationEventId);
 
+      try { window.sessionStorage.setItem("nf_pending_meta_lead", reservationEventId); } catch { /* Storage may be unavailable. */ }
       window.location.assign(thanksUrl.toString());
     } catch (error) {
       submissionInFlightRef.current = false;
@@ -302,8 +327,8 @@ export function ReserveForm() {
           <button
             type="button"
             aria-label="前の週"
-            onClick={() => setWeekOffset((prev) => Math.max(0, prev - 1))}
-            disabled={weekOffset === 0}
+            onClick={() => changeWeek(-1)}
+            disabled={weekOffset === 0 || slotLoading || status === "submitting"}
             className="inline-flex h-9 items-center gap-1 rounded-full border border-[#e1e6de] bg-white px-3 text-sm font-black text-[#b08d46] transition hover:bg-[#f6f8f3] disabled:cursor-not-allowed disabled:opacity-40"
           >
             <span aria-hidden>‹</span>
@@ -315,7 +340,8 @@ export function ReserveForm() {
           <button
             type="button"
             aria-label="次の週"
-            onClick={() => setWeekOffset((prev) => prev + 1)}
+            onClick={() => changeWeek(1)}
+            disabled={slotLoading || status === "submitting"}
             className="inline-flex h-9 items-center gap-1 rounded-full border border-[#e1e6de] bg-white px-3 text-sm font-black text-[#b08d46] transition hover:bg-[#f6f8f3]"
           >
             <span className="hidden sm:inline">次の週</span>
@@ -350,6 +376,7 @@ export function ReserveForm() {
                     type="button"
                     onClick={() => {
                       trackFormStartIfNeeded();
+                      if (dateKey !== activeDateKey) clearSlot();
                       setActiveDateKey(dateKey);
                       trackGtagEvent("date_selected", {
                         event_category: "reservation",
@@ -576,7 +603,7 @@ export function ReserveForm() {
 
       <button
         type="submit"
-        disabled={status === "submitting" || !selectedSlotStart}
+        disabled={status === "submitting" || slotLoading || !selectedSlotStart || selectedDate !== activeDateKey}
         className="inline-flex min-h-[52px] w-full items-center justify-center rounded-full bg-[#5f826a] px-6 py-3 text-body font-semibold text-white shadow-md shadow-[#5f826a]/35 transition hover:bg-[#4f735b] disabled:cursor-not-allowed disabled:opacity-70"
       >
         {status === "submitting" ? "送信中..." : "この内容で体験を予約する"}

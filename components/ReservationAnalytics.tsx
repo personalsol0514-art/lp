@@ -46,11 +46,21 @@ function inferCtaId(anchor: HTMLAnchorElement) {
 export function ReservationAnalytics() {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
+    const lp = params.get("lp") === "newyear" ? "newyear" : undefined;
     const reservationComplete = params.get("reservation_complete") === "1";
     const eventId = params.get("event_id");
 
+    const path = window.location.pathname.replace(/\/+$/, "");
+    if (path === "/reserve" || path === "/thanks") {
+      if (!document.querySelector('script[data-nf-meta]')) {
+        const script = document.createElement("script");
+        script.src = "/newyear-assets/meta-pixel.js";
+        script.dataset.nfMeta = "true";
+        document.head.appendChild(script);
+      }
+    }
     if (
-      window.location.pathname === "/thanks" &&
+      path === "/thanks" &&
       reservationComplete &&
       eventId &&
       !getCompletedReservationIds().includes(eventId)
@@ -58,6 +68,7 @@ export function ReservationAnalytics() {
       rememberCompletedReservation(eventId);
       trackGtagEvent("generate_lead", {
         event_category: "reservation",
+        ...(lp ? { lp } : {}),
         event_label: "reservation_complete",
         reservation_event_id: eventId,
         event_id: eventId,
@@ -65,6 +76,18 @@ export function ReservationAnalytics() {
         value: 0,
       });
 
+      // Only a successful API submission in this tab authorizes the Meta Lead.
+      const sendMetaLead = () => {
+        try {
+          const meta = window as Window & { nfMetaPixelReady?: boolean; fbq?: (...args: unknown[]) => void };
+          if (meta.nfMetaPixelReady && meta.fbq && window.sessionStorage.getItem("nf_pending_meta_lead") === eventId) {
+            meta.fbq("trackSingle", "1398705862293589", "Lead", {}, { eventID: eventId });
+            window.sessionStorage.removeItem("nf_pending_meta_lead");
+          }
+        } catch { /* Analytics must not interrupt booking. */ }
+      };
+      window.addEventListener("nf-meta-ready", sendMetaLead, { once: true });
+      sendMetaLead();
       params.delete("reservation_complete");
       params.delete("event_id");
       const cleanQuery = params.toString();

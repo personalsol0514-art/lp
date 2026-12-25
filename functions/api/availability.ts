@@ -157,7 +157,7 @@ export async function onRequestGet(context: {
   const { searchParams } = new URL(context.request.url);
   const date = searchParams.get("date");
 
-  if (!date) {
+  if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(Date.parse(date + "T00:00:00Z")) || new Date(date + "T00:00:00Z").toISOString().slice(0, 10) !== date) {
     console.log("availability API response:", { message: "date は必須です。", status: 400 });
     return Response.json({ message: "date は必須です。" }, { status: 400 });
   }
@@ -191,9 +191,11 @@ export async function onRequestGet(context: {
     }
 
     const freebusyData = (await freebusyResponse.json()) as {
-      calendars?: Record<string, { busy?: Array<{ start?: string; end?: string }> }>;
+      calendars?: Record<string, { busy?: Array<{ start?: string; end?: string }>; errors?: unknown[] }>;
     };
-    const busyItems = freebusyData.calendars?.[calendarId]?.busy ?? [];
+    const calendar = freebusyData.calendars?.[calendarId];
+    if (!calendar || calendar.errors?.length || !Array.isArray(calendar.busy)) throw new Error("空き状況を確認できませんでした。");
+    const busyItems = calendar.busy;
     const busyRanges = busyItems.map((item) => ({
       start: new Date(item.start || dayStart),
       end: new Date(item.end || dayEnd),
@@ -212,16 +214,16 @@ export async function onRequestGet(context: {
         label: `${String(hour).padStart(2, "0")}:00`,
         startIso,
         endIso,
-        available: !isBusy,
+        available: !isBusy && slotStart.getTime() > Date.now(),
       };
     });
 
     console.log("availability API response:", { status: 200, slotCount: slots.length });
-    return Response.json({ slots });
+    return Response.json({ slots }, { headers: { "Cache-Control": "no-store" } });
   } catch (error) {
     console.error("availability API error:", error);
     const message =
-      error instanceof Error ? error.message : "空き時間の取得に失敗しました。";
+      "空き時間の取得に失敗しました。時間をおいて再度お試しください。";
     console.log("availability API response:", { message, status: 500 });
     return Response.json({ message }, { status: 500 });
   }
