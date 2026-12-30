@@ -5,21 +5,21 @@ import { Header } from "./Header";
 const plans = [
   {
     number: "01", id: "trial", name: "トライアルコース", english: "START",
-    catch: "まずは週1回から、運動を生活の一部に", count: "月4回", price: "24,000", unitPrice: "6,000",
+    catch: "まずは週1回から、運動を生活の一部に", count: "月4回", price: "29,800", unitPrice: "7,450",
     color: "#779d82", tint: "#f4f7f1",
     images: ["/solution-daily.png", "/trial-posture-check.png", "/gallery-studio-interior.png"],
     points: ["運動初心者", "習慣づくり", "無理なく継続"],
   },
   {
     number: "02", id: "standard", name: "根本改善コース", english: "CHANGE",
-    catch: "週2回で、姿勢や身体をしっかり変える", count: "月8回", price: "44,000", unitPrice: "5,500",
+    catch: "週2回で、姿勢や身体をしっかり変える", count: "月8回", price: "56,000", unitPrice: "7,000",
     color: "#b08d46", tint: "#faf6ec",
     images: ["/solution-movement.png", "/trial-counseling.png", "/hero-gym.jpg"],
     points: ["一番人気", "姿勢・体型改善", "生活習慣サポート"],
   },
   {
     number: "03", id: "intensive", name: "集中改善コース", english: "FOCUS",
-    catch: "週3回で、目標に向けて集中的に取り組む", count: "月12回", price: "60,000", unitPrice: "5,000",
+    catch: "週3回で、目標に向けて集中的に取り組む", count: "月12回", price: "81,600", unitPrice: "6,800",
     color: "#3d5547", tint: "#eef2ea",
     images: ["/solution-posture.png", "/trainer.png", "/gallery-lobby.png"],
     points: ["短期集中", "個別プログラム", "週3回サポート"],
@@ -50,7 +50,7 @@ const voices = [
 const options = [
   {
     name: "食事管理",
-    price: "10,000円／月",
+    price: "5,000円／月",
     text: "食事や生活習慣も整えたい方向け。",
     color: "#b08d46",
   },
