@@ -24,40 +24,45 @@
 
 
 <style>
-.nf-home .nf-newyear-banner-wrap{padding:18px 24px 20px;background:#f0f3ed}
-.nf-home .nf-newyear-banner{width:min(1080px,100%);margin:0 auto;display:grid;grid-template-columns:minmax(0,1.24fr) minmax(0,1fr);align-items:center;gap:28px;padding:26px 6%;background:#fff1d6 url('/newyear-assets/newyear-banner-art-2027.webp') center/100% 100% no-repeat;border-radius:5px;color:#183665;text-decoration:none;box-shadow:0 5px 18px #74542119;transition:box-shadow .2s ease}
-.nf-home .nf-newyear-banner:hover{box-shadow:0 7px 22px #74542135}
-.nf-home .nf-newyear-copy{text-align:center;padding:4px 0;min-width:0}
-.nf-home .nf-newyear-kicker{display:inline-block;margin:0 0 8px;padding:4px 13px;border-radius:2px;color:white;background:#183665;font-size:clamp(11px,1.25vw,14px);font-weight:700;letter-spacing:.04em}
-.nf-home .nf-newyear-copy h2{margin:0;color:#183665;font-size:clamp(18px,2.5vw,29px);font-weight:800;letter-spacing:.035em;line-height:1.4}
-.nf-home .nf-newyear-protein{margin:8px 0 3px;color:#b92820;font-weight:800;line-height:1.19;font-size:clamp(22px,3.4vw,40px);letter-spacing:.02em}
-.nf-home .nf-newyear-protein span{display:block;font-size:.55em;letter-spacing:.02em;color:#183665;margin-bottom:3px}
-.nf-home .nf-newyear-protein b{font-size:1.18em;font-variant-numeric:tabular-nums}
-.nf-home .nf-newyear-sub{font-size:clamp(11px,1.25vw,14px);font-weight:700;margin:8px 0 10px;line-height:1.5}
-.nf-home .nf-newyear-link{display:inline-flex;align-items:center;justify-content:center;min-height:36px;gap:12px;background:#b92820;color:#fff;border-radius:99px;padding:6px 22px;font-size:14px;font-weight:700}
-.nf-home .nf-newyear-photo{display:block;width:100%;height:auto;aspect-ratio:1.58;object-fit:cover;object-position:center;border:3px solid #fffaf0;box-shadow:0 3px 12px #7a531b30;border-radius:4px}
+.nf-home .nf-newyear-banner-wrap{padding:24px 24px 26px;background:#f0f3ed}
+.nf-home .nf-newyear-banner{width:min(1080px,100%);margin:0 auto;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:center;gap:clamp(14px,3.5vw,38px);padding:clamp(20px,3.8vw,42px);background:#fcfaf1 url('/newyear-assets/campaign-hp-washi-2027.webp') center/cover no-repeat;border:1px solid #c3b07e;border-radius:12px;color:#294b3e;text-decoration:none;box-shadow:0 8px 24px #314c3014;transition:box-shadow .2s ease}
+.nf-home .nf-newyear-banner:hover{box-shadow:0 9px 28px #314c3030}
+.nf-home .nf-newyear-copy{min-width:0;text-align:center}
+.nf-home .nf-newyear-kicker{display:inline-block;margin:0 0 7px;padding:4px 13px;border:1px solid #a58b45;border-radius:99px;color:#715b29;background:#fffdf2;font-size:clamp(11px,1.25vw,14px);font-weight:700;letter-spacing:.07em}
+.nf-home .nf-newyear-copy h2{margin:0;color:#294b3e;font-size:clamp(18px,2.6vw,30px);font-weight:700;line-height:1.45;letter-spacing:.025em}
+.nf-home .nf-newyear-protein{margin:12px 0 4px;color:#9b7322;font-weight:800;line-height:1.16;font-size:clamp(25px,3.6vw,43px);letter-spacing:-.025em}
+.nf-home .nf-newyear-protein span{display:block;font-size:.51em;letter-spacing:.08em;color:#294b3e;margin-bottom:3px}
+.nf-home .nf-newyear-protein b{font-size:1.3em;font-variant-numeric:tabular-nums}
+.nf-home .nf-newyear-protein em{display:block;font-size:.75em;font-style:normal;color:#294b3e;letter-spacing:.04em}
+.nf-home .nf-newyear-sub{font-size:clamp(11px,1.3vw,14px);font-weight:600;margin:12px 0 14px;line-height:1.6;color:#37594b}
+.nf-home .nf-newyear-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;gap:16px;background:#315b48;color:#fff;border-radius:99px;padding:9px 25px;font-size:14px;font-weight:700}
+.nf-home .nf-newyear-visual{position:relative;min-width:0;margin:0;align-self:stretch;display:flex;align-items:center;justify-content:center;background:transparent;border:0;overflow:visible}
+.nf-home .nf-newyear-photo{display:block;width:100%;height:100%;max-height:350px;aspect-ratio:1.05;object-fit:contain;object-position:center;filter:drop-shadow(0 4px 5px #402f191b)}
 @media(max-width:700px){
-.nf-home .nf-newyear-banner-wrap{padding:10px 12px 14px}
-.nf-home .nf-newyear-banner{grid-template-columns:1fr;gap:8px;padding:18px 7% 15px;background-size:100% 100%}
-.nf-home .nf-newyear-copy{padding:0}
-.nf-home .nf-newyear-kicker{font-size:11px;margin-bottom:4px}
-.nf-home .nf-newyear-copy h2{font-size:clamp(17px,5vw,25px)}
-.nf-home .nf-newyear-protein{font-size:clamp(24px,7vw,32px);margin:5px 0 0}
-.nf-home .nf-newyear-sub{font-size:11px;margin:5px 0 7px}
-.nf-home .nf-newyear-link{min-height:34px;font-size:12px;padding:5px 17px}
-.nf-home .nf-newyear-photo{aspect-ratio:2.1;object-position:center 39%;max-height:170px;}
+.nf-home .nf-newyear-banner-wrap{padding:12px 12px 16px}
+.nf-home .nf-newyear-banner{gap:10px;grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);padding:14px 11px 15px;background-position:center}
+.nf-home .nf-newyear-kicker{font-size:10px;padding:3px 7px;margin-bottom:5px;letter-spacing:0}
+.nf-home .nf-newyear-copy h2{font-size:clamp(15px,3.85vw,23px);line-height:1.35}
+.nf-home .nf-newyear-protein{font-size:clamp(25px,7vw,38px);margin:8px 0 4px}
+.nf-home .nf-newyear-protein span{font-size:12px;letter-spacing:0}
+.nf-home .nf-newyear-protein em{font-size:clamp(14px,4.1vw,21px);letter-spacing:0}
+.nf-home .nf-newyear-sub{font-size:10px;margin:8px 0 8px}
+.nf-home .nf-newyear-link{min-height:38px;font-size:11px;gap:6px;padding:6px 9px;white-space:nowrap}
+.nf-home .nf-newyear-visual{padding:0}
+.nf-home .nf-newyear-photo{aspect-ratio:0.88;object-fit:contain;object-position:center}
 }
+@media(max-width:350px){.nf-home .nf-newyear-banner{grid-template-columns:1fr}.nf-home .nf-newyear-photo{aspect-ratio:1.35;max-height:220px;object-fit:contain;object-position:center}.nf-home .nf-newyear-visual{border-radius:8px}.nf-home .nf-newyear-photo{border-radius:5px}}
 </style>
 <section class="nf-newyear-banner-wrap" aria-label="新春キャンペーン">
   <a class="nf-newyear-banner" href="/newyear/#gift" aria-label="新春キャンペーン プロテイン700gプレゼントの詳細を見る">
     <div class="nf-newyear-copy">
       <p class="nf-newyear-kicker">1月31日までの初回体験限定</p>
-      <h2>新春スタートアップキャンペーン</h2>
-      <p class="nf-newyear-protein"><span>オリジナルプロテイン</span><b>700g</b> 1袋プレゼント！</p>
-      <p class="nf-newyear-sub">月4回プラン新規入会特典 ／ 初回体験0円</p>
-      <span class="nf-newyear-link">キャンペーン詳細を見る <span aria-hidden="true">→</span></span>
+      <h2>新春スタートアップ<br>キャンペーン</h2>
+      <p class="nf-newyear-protein"><span>オリジナルプロテイン</span><b>700</b>g<em>1袋プレゼント！</em></p>
+      <p class="nf-newyear-sub">新規入会特典</p>
+      <span class="nf-newyear-link">キャンペーン詳細 <span aria-hidden="true">→</span></span>
     </div>
-    <img class="nf-newyear-photo" src="/newyear-assets/point-1.webp" width="1000" height="563" alt="実際の店舗でトレーナーが体験者とカウンセリングする様子" loading="lazy" decoding="async">
+    <figure class="nf-newyear-visual"><img class="nf-newyear-photo" src="/newyear-assets/campaign-hp-training-cutout.webp" alt="トレーナーが女性のヒップトレーニングを指導する風景" loading="lazy" decoding="async"></figure>
   </a>
 </section>
 
